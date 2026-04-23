@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Driving Market Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .nav-btn.active { background-color: #eff6ff; color: #2563eb; border-right: 4px solid #2563eb; font-weight: 600; }
+        .glass-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); border-radius: 0.75rem; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden fixed top-0 w-full bg-white border-b border-slate-200 z-50 px-4 py-3 flex justify-between items-center">
+        <h1 class="font-bold text-lg text-slate-800 truncate">🚗 AD Market Intel</h1>
+        <button id="mobile-menu-btn" class="text-slate-600 focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex-shrink-0 h-full flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 fixed md:relative z-40">
+        <div class="p-6 border-b border-slate-100 hidden md:block">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="text-2xl">🚗</span>
+                <h1 class="font-bold text-lg leading-tight text-slate-900">Autonomous Driving<br><span class="text-blue-600 text-sm">Market Intelligence</span></h1>
+            </div>
+        </div>
+        
+        <div class="p-4 overflow-y-auto flex-1 mt-14 md:mt-0">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-3">Sections</p>
+            <nav class="space-y-1" id="nav-container">
+                <button onclick="showSection('intro')" class="nav-btn active w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-home w-5 text-center"></i> Overview
+                </button>
+                <button onclick="showSection('big-picture')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-globe w-5 text-center text-blue-500"></i> The Big Picture
+                </button>
+                <button onclick="showSection('tech-stack')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-layer-group w-5 text-center text-green-500"></i> The Technology Stack
+                </button>
+                <button onclick="showSection('foundation-models')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-brain w-5 text-center text-pink-500"></i> Foundation Models
+                </button>
+                <button onclick="showSection('major-players')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-users w-5 text-center text-yellow-500"></i> The Major Players
+                </button>
+                <button onclick="showSection('supplier-ecosystem')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-cogs w-5 text-center text-red-500"></i> Supplier Ecosystem
+                </button>
+                <button onclick="showSection('deployment-layer')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-route w-5 text-center text-purple-500"></i> Deployment Layer
+                </button>
+                <button onclick="showSection('connectivity')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                    <i class="fas fa-wifi w-5 text-center text-teal-500"></i> Connectivity Needs
+                </button>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-100 bg-slate-50">
+            <p class="text-xs text-slate-500 text-center">A layman's guide to the AV revolution.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-50 md:p-8 p-4 pt-20 md:pt-8" id="main-content">
+        
+        <!-- SECTION: Intro / Overview -->
+        <section id="intro" class="content-section max-w-5xl mx-auto animation-fade-in">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 md:p-12 text-white shadow-lg mb-8">
+                <span class="text-4xl mb-4 block">🚘</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Autonomous Driving Market Intelligence</h2>
+                <p class="text-blue-100 text-lg max-w-2xl">A layman's guide to the technology, the companies, and the connectivity powering the autonomous driving revolution.</p>
+            </div>
+
+            <div class="glass-card p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-2xl">🧠</span>
+                    <h3 class="text-xl font-bold text-slate-800">Simplifying Autonomous Driving</h3>
+                </div>
+                <p class="text-slate-600 mb-6">This platform is designed to deliver a simplistic, foundational understanding of the autonomous driving market, making complex concepts accessible for everyone. It breaks down the industry into key areas:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-blue-100 text-blue-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">1</div>
+                        <span class="font-medium text-blue-900">The Technology Stack</span>
+                    </div>
+                    <div class="bg-pink-50 border border-pink-100 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-pink-100 text-pink-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">2</div>
+                        <span class="font-medium text-pink-900">Foundation Models</span>
+                    </div>
+                    <div class="bg-green-50 border border-green-100 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-green-100 text-green-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">3</div>
+                        <span class="font-medium text-green-900">The Major Players</span>
+                    </div>
+                    <div class="bg-yellow-50 border border-yellow-100 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-yellow-100 text-yellow-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">4</div>
+                        <span class="font-medium text-yellow-900">The Key Suppliers</span>
+                    </div>
+                    <div class="bg-red-50 border border-red-100 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-red-100 text-red-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">5</div>
+                        <span class="font-medium text-red-900">The Business Models</span>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-100 p-4 rounded-xl flex items-center gap-3">
+                        <div class="bg-teal-100 text-teal-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">6</div>
+                        <span class="font-medium text-teal-900">The Connectivity Needs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: The Big Picture -->
+        <section id="big-picture" class="content-section max-w-5xl mx-auto hidden animation-fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg"><i class="fas fa-globe text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Section 1: The Big Picture</h2>
+            </div>
+            
+            <div class="glass-card p-6 md:p-8 mb-8">
+                <p class="text-lg text-slate-700 font-medium mb-6">Self-driving cars aren't a future fantasy. They're picking up real passengers in real cities, right now — in San Francisco, Phoenix, Dubai, and more.</p>
+                
+                <h4 class="font-bold text-slate-800 mb-4">What's actually happening:</h4>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start gap-3"><i class="fas fa-check-circle text-blue-500 mt-1"></i> <span class="text-slate-600">Robotaxi companies have crossed from pilots into commercial operations.</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check-circle text-blue-500 mt-1"></i> <span class="text-slate-600">No single company has turned a profit yet — but the race to scale is very much on.</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check-circle text-blue-500 mt-1"></i> <span class="text-slate-600">The technology is consolidating around a few dominant hardware and software approaches.</span></li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check-circle text-blue-500 mt-1"></i> <span class="text-slate-600">China is 2–3 years ahead of the West on urban L4 deployment density.</span></li>
+                </ul>
+
+                <h4 class="font-bold text-slate-800 mb-4">The SAE Autonomy Levels (Cheat Sheet):</h4>
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 font-bold">Level</th>
+                                <th scope="col" class="px-6 py-3 font-bold">Name</th>
+                                <th scope="col" class="px-6 py-3 font-bold">What It Means</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-white"><td class="px-6 py-4 font-semibold">L0</td><td class="px-6 py-4">No automation</td><td class="px-6 py-4 text-slate-600">You drive everything</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-4 font-semibold">L1</td><td class="px-6 py-4">Driver assistance</td><td class="px-6 py-4 text-slate-600">One task assisted (e.g. cruise control)</td></tr>
+                            <tr class="bg-white"><td class="px-6 py-4 font-semibold">L2</td><td class="px-6 py-4">Partial automation</td><td class="px-6 py-4 text-slate-600">Steering + speed, but you stay alert</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-4 font-semibold text-blue-600">L2+</td><td class="px-6 py-4 font-medium">Enhanced ADAS</td><td class="px-6 py-4 text-slate-600">Highway hands-free, eyes-on</td></tr>
+                            <tr class="bg-white"><td class="px-6 py-4 font-semibold">L3</td><td class="px-6 py-4">Conditional automation</td><td class="px-6 py-4 text-slate-600">Car drives, but you must be ready to take over</td></tr>
+                            <tr class="bg-blue-100 border-l-4 border-blue-600"><td class="px-6 py-4 font-bold text-blue-800">L4</td><td class="px-6 py-4 font-bold text-blue-800">High automation</td><td class="px-6 py-4 text-blue-800 font-medium">Car drives itself — in a defined area</td></tr>
+                            <tr class="bg-white"><td class="px-6 py-4 font-semibold">L5</td><td class="px-6 py-4">Full automation</td><td class="px-6 py-4 text-slate-600">Car drives anywhere, any condition</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                    <p class="text-blue-800 font-medium flex items-center gap-2">
+                        <i class="fas fa-bullseye"></i> The industry battleground is L4 — and most of the major players are targeting it right now.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: The Tech Stack -->
+        <section id="tech-stack" class="content-section max-w-5xl mx-auto hidden animation-fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-green-100 text-green-600 p-2 rounded-lg"><i class="fas fa-layer-group text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Section 2: The Technology Stack</h2>
+            </div>
+
+            <p class="text-slate-600 mb-8 glass-card p-4 text-center font-medium shadow-sm">
+                Think of every self-driving car as needing to do three things simultaneously, every second it's moving:<br>
+                <span class="text-blue-600 font-bold mt-2 inline-block">👁️ SEE the world &rarr; 🧠 UNDERSTAND it &rarr; 🎯 DECIDE what to do</span>
+            </p>
+
+            <!-- Layer 1 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">👁️ Layer 1: Sensing (The Eyes)</h3>
+                <p class="text-sm text-slate-500 mb-4">Every L4 vehicle carries a combination of three sensor types that work together:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Cameras -->
+                    <div class="glass-card p-6 border-t-4 border-blue-400">
+                        <h4 class="font-bold text-lg mb-2">1. Cameras</h4>
+                        <p class="text-sm text-slate-600 mb-3"><strong>What they do:</strong> Read signs, detect lane markings, recognise objects</p>
+                        <div class="space-y-2 text-sm">
+                            <p class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i> <span><strong>Strength:</strong> Cheap, rich visual detail</span></p>
+                            <p class="flex items-start gap-2"><i class="fas fa-minus-circle text-red-500 mt-1"></i> <span><strong>Weakness:</strong> Can't measure depth accurately, fail in poor light/rain</span></p>
+                        </div>
+                    </div>
+                    <!-- Radar -->
+                    <div class="glass-card p-6 border-t-4 border-slate-400">
+                        <h4 class="font-bold text-lg mb-2">2. Radar</h4>
+                        <p class="text-sm text-slate-600 mb-3"><strong>What they do:</strong> Bounce radio waves to measure speed and distance</p>
+                        <div class="space-y-2 text-sm">
+                            <p class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i> <span><strong>Strength:</strong> Works in fog, rain, darkness (all-weather workhorse)</span></p>
+                            <p class="flex items-start gap-2"><i class="fas fa-minus-circle text-red-500 mt-1"></i> <span><strong>Weakness:</strong> Low resolution, can't tell a pedestrian from a bin</span></p>
+                        </div>
+                    </div>
+                    <!-- LiDAR -->
+                    <div class="glass-card p-6 border-t-4 border-purple-400 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-purple-100 text-purple-700 text-xs font-bold px-2 py-1 rounded-bl-lg">CRITICAL FOR L4</div>
+                        <h4 class="font-bold text-lg mb-2">3. LiDAR</h4>
+                        <p class="text-sm text-slate-600 mb-3"><strong>What they do:</strong> Fire laser pulses to build a precise 3D map</p>
+                        <div class="space-y-2 text-sm mb-3">
+                            <p class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i> <span><strong>Strength:</strong> High precision, long range (up to 500m)</span></p>
+                            <p class="flex items-start gap-2"><i class="fas fa-minus-circle text-red-500 mt-1"></i> <span><strong>Weakness:</strong> Historically expensive (falling fast)</span></p>
+                        </div>
+                        <p class="text-xs text-purple-700 bg-purple-50 p-2 rounded border border-purple-100"><strong>Trend:</strong> Mechanical &rarr; Solid-state LiDARs</p>
+                    </div>
+                </div>
+                <div class="mt-4 bg-slate-800 text-slate-200 p-4 rounded-xl flex items-center gap-3">
+                    <i class="fas fa-lightbulb text-yellow-400 text-xl"></i>
+                    <p class="text-sm"><strong>The rule of L4:</strong> No single sensor is enough. All three work together (sensor fusion) so that if one fails, the system stays safe.</p>
+                </div>
+            </div>
+
+            <!-- Layer 2 -->
+            <div class="mb-10">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">🧠 Layer 2: Onboard Compute (The Brain)</h3>
+                <div class="glass-card p-6 md:p-8">
+                    <p class="text-slate-600 text-sm mb-4">Onboard compute forms the core intelligence layer. Unlike traditional vehicles, robotaxis rely entirely on onboard compute to perceive, decide, control, and ensure safety in real-time.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 mb-6">
+                        <div class="flex-1 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-slate-700 mb-2 border-b pb-2">Compute Power Required</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><span class="font-semibold w-24 inline-block">L2 ADAS:</span> <span class="bg-slate-200 px-2 py-0.5 rounded text-slate-700">~30–100 TOPS</span></li>
+                                <li><span class="font-semibold w-24 inline-block">L4 Robotaxi:</span> <span class="bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded">~300–1,000+ TOPS</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-slate-700 mb-3">Leading Compute Platforms</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <h5 class="font-bold text-green-600 mb-1">NVIDIA (DRIVE)</h5>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                                <li>High-performance GPU</li>
+                                <li>Supports end-to-end AI</li>
+                                <li>Widely used in L2+ and L4</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <h5 class="font-bold text-red-500 mb-1">Qualcomm (Ride)</h5>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                                <li>Energy-efficient, scalable</li>
+                                <li>Integrated connectivity</li>
+                                <li>Targeting L2+ to L4</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <h5 class="font-bold text-blue-500 mb-1">Mobileye (EyeQ)</h5>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                                <li>Specialised vision compute</li>
+                                <li>Cost optimisation focus</li>
+                                <li>ADAS progressing to L4</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 p-3 text-sm text-green-800">
+                        💡 Almost every L4 AV company outside of Waymo runs on NVIDIA's DRIVE Orin or Thor chip. NVIDIA is effectively the Intel of AVs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 3 & 4 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Layer 3 -->
+                <div class="glass-card p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">🤖 Layer 3: AI Software (The Mind)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <h4 class="font-bold text-xs text-slate-500 uppercase">Old Approach — AV 1.0 (Modular)</h4>
+                            <p class="text-sm font-mono mt-1 mb-1 text-slate-700">Perceive &rarr; Predict &rarr; Plan &rarr; Control</p>
+                            <p class="text-xs text-slate-600">Rule-based, brittle, hard to scale to new cities.</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                            <h4 class="font-bold text-xs text-blue-600 uppercase">New Approach — AV 2.0 (Embodied AI)</h4>
+                            <p class="text-sm font-mono mt-1 mb-1 text-blue-800 font-bold">Raw Data &rarr; One AI Model &rarr; Drive</p>
+                            <p class="text-xs text-slate-700 mb-2">Learns from real-world data, generalizes to new environments.</p>
+                            <div class="text-xs flex flex-wrap gap-1">
+                                <span class="bg-white border border-blue-200 px-2 rounded text-slate-600">Tesla</span>
+                                <span class="bg-white border border-blue-200 px-2 rounded text-slate-600">Wayve</span>
+                                <span class="bg-white border border-blue-200 px-2 rounded text-slate-600">Waymo Gen 6</span>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 text-yellow-800 p-3 rounded-lg text-xs">
+                            <strong>🔑 Embodied AI:</strong> AI that learns to interact with the physical world through experience rather than following a coded rulebook.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer 4 -->
+                <div class="glass-card p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">☁️ Layer 4: Cloud & Simulation</h3>
+                    <p class="text-sm text-slate-600 mb-4">The AI doesn't just learn on the road — it trains in the cloud.</p>
+                    <ul class="space-y-3">
+                        <li class="flex gap-3">
+                            <div class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-database text-xs"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Real-world data pipeline</h4>
+                                <p class="text-xs text-slate-600">Every mile driven feeds back into model training.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <div class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-vr-cardboard text-xs"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Simulation</h4>
+                                <p class="text-xs text-slate-600">Rare/dangerous scenarios run millions of times so the car has "seen" them before.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <div class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-cloud-download-alt text-xs"></i></div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">OTA Updates</h4>
+                                <p class="text-xs text-slate-600">Software improvements pushed to the entire fleet remotely, overnight.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2.5: Foundation Models -->
+        <section id="foundation-models" class="content-section max-w-5xl mx-auto hidden animation-fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-pink-100 text-pink-600 p-2 rounded-lg"><i class="fas fa-brain text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Foundation Models & End-to-End AI</h2>
+            </div>
+            
+            <div class="glass-card p-6 md:p-8 mb-8">
+                <p class="text-lg text-slate-700 font-medium mb-6">The autonomous driving industry is undergoing a massive paradigm shift. Companies are rapidly moving away from heavily hand-coded, rule-based systems toward <strong class="text-pink-600">End-to-End AI</strong> powered by Foundation Models.</p>
+                
+                <h4 class="font-bold text-slate-800 mb-4">Why This Approach is Changing the Game:</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h5 class="font-bold text-slate-800 mb-2"><i class="fas fa-expand-arrows-alt text-pink-500 mr-2"></i> Unmatched Generalization</h5>
+                        <p class="text-sm text-slate-600">Instead of being rigidly geofenced to a specific city with HD maps, these models learn to "drive like humans," allowing them to generalize to entirely new cities and weather conditions with minimal retraining.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h5 class="font-bold text-slate-800 mb-2"><i class="fas fa-project-diagram text-pink-500 mr-2"></i> Solving "Edge Cases"</h5>
+                        <p class="text-sm text-slate-600">Rule-based systems struggle when they encounter unexpected scenarios. Foundation models use vast amounts of training data to intuitively navigate novel, chaotic, and unpredictable situations.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h5 class="font-bold text-slate-800 mb-2"><i class="fas fa-microchip text-pink-500 mr-2"></i> Streamlined Compute</h5>
+                        <p class="text-sm text-slate-600">By processing raw sensor data directly into driving actions (Vision-In, Control-Out), the AI removes the latency and compounding errors of passing data through multiple separate software modules.</p>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-slate-800 mb-4">Key Types of Models in Use Today:</h4>
+                <ul class="space-y-4 mb-8">
+                    <li class="glass-card p-4 border-l-4 border-purple-500">
+                        <strong class="text-purple-700 block mb-1">Vision-Language-Action (VLA) Models</strong>
+                        <span class="text-sm text-slate-600">These models don't just see the road; they understand context. Similar to how an LLM understands text, a VLA is trained on video and driving telemetry. They can even explain *why* they are making a specific driving decision based on the visual input.</span>
+                    </li>
+                    <li class="glass-card p-4 border-l-4 border-blue-500">
+                        <strong class="text-blue-700 block mb-1">World Models</strong>
+                        <span class="text-sm text-slate-600">These are AI systems that simulate the entire physics and behavior of the real world. They allow the autonomous driving "brain" to practice driving in billions of synthetic, highly realistic, and dynamic scenarios before ever touching a real road.</span>
+                    </li>
+                </ul>
+
+                <h4 class="font-bold text-slate-800 mb-4">How the Players are Progressing:</h4>
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 font-bold">Company</th>
+                                <th scope="col" class="px-6 py-3 font-bold">Approach & Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-semibold">Tesla</td>
+                                <td class="px-6 py-4 text-slate-600">Switched completely to End-to-End AI with FSD v12, ripping out hundreds of thousands of lines of C++ code in favor of a single neural net that learns purely from massive fleet data.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="px-6 py-4 font-semibold">Wayve</td>
+                                <td class="px-6 py-4 text-slate-600">The pioneer of "Embodied AI" (AV2.0). They built their entire company around foundation models from day one, proving that their software can drive in novel cities without needing HD maps.</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td class="px-6 py-4 font-semibold">Waymo</td>
+                                <td class="px-6 py-4 text-slate-600">While historically utilizing a modular stack, their Gen 6 architecture aggressively incorporates massive foundation models to improve perception and predictive planning, moving much closer to a hybrid end-to-end state.</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="px-6 py-4 font-semibold">Chinese Leaders (WeRide, Pony.ai)</td>
+                                <td class="px-6 py-4 text-slate-600">Rapidly pivoting to incorporate large AI models into their stacks to accelerate their expansion across diverse cities in the Middle East and Europe, focusing heavily on generalization.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Major Players -->
+        <section id="major-players" class="content-section max-w-5xl mx-auto hidden animation-fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-yellow-100 text-yellow-600 p-2 rounded-lg"><i class="fas fa-users text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Section 3: The Major Players</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                <!-- Waymo -->
+                <div class="glass-card overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-700 p-4 text-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Waymo</h3>
+                            <span class="text-2xl">🇺🇸</span>
+                        </div>
+                        <p class="text-blue-100 text-sm font-medium">The Gold Standard</p>
+                    </div>
+                    <div class="p-5 flex-1 text-sm text-slate-700 space-y-3">
+                        <p><strong class="text-slate-900">Who:</strong> Alphabet subsidiary (est. 2009)</p>
+                        <p><strong class="text-slate-900">What they do:</strong> Full-stack robotaxi service. They build sensors, compute (custom TPUs), and software.</p>
+                        <p><strong class="text-slate-900">Fleet:</strong> 1,500+ vehicles (SF, Phoenix, LA, Austin, etc.)</p>
+                        <p><strong class="text-slate-900">Partners:</strong> Zeekr, Hyundai, Toyota</p>
+                        <div class="mt-4 bg-blue-50 p-3 rounded-lg border border-blue-100">
+                            <strong class="text-blue-800 block text-xs uppercase tracking-wider mb-1">Superpower</strong>
+                            7+ years of commercial operations = unmatched real-world safety data.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wayve -->
+                <div class="glass-card overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-4 text-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Wayve</h3>
+                            <span class="text-2xl">🇬🇧</span>
+                        </div>
+                        <p class="text-indigo-100 text-sm font-medium">The Embodied AI Pioneer</p>
+                    </div>
+                    <div class="p-5 flex-1 text-sm text-slate-700 space-y-3">
+                        <p><strong class="text-slate-900">Who:</strong> UK startup (est. 2017), Cambridge spin-out</p>
+                        <p><strong class="text-slate-900">What they do:</strong> Vehicle-agnostic, mapless AI Driver software licensed to OEMs. No owned fleet.</p>
+                        <p><strong class="text-slate-900">Approach:</strong> Camera-first, end-to-end embodied AI.</p>
+                        <p><strong class="text-slate-900">Cloud:</strong> Microsoft Azure</p>
+                        <p><strong class="text-slate-900">Latest:</strong> Raised $1.5B, London trials with Uber + Nissan in 2026.</p>
+                    </div>
+                </div>
+
+                <!-- MOIA / VW -->
+                <div class="glass-card overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-slate-700 to-slate-900 p-4 text-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">MOIA / VW ADMT</h3>
+                            <span class="text-2xl">🇩🇪</span>
+                        </div>
+                        <p class="text-slate-300 text-sm font-medium">The OEM Inside Job</p>
+                    </div>
+                    <div class="p-5 flex-1 text-sm text-slate-700 space-y-3">
+                        <p><strong class="text-slate-900">Who:</strong> VW Group subsidiary & autonomous division</p>
+                        <p><strong class="text-slate-900">What they do:</strong> Full "turnkey" mobility solution for cities/fleets.</p>
+                        <p><strong class="text-slate-900">Vehicle:</strong> VW ID. Buzz AD (w/ Mobileye Drive™)</p>
+                        <p><strong class="text-slate-900">Software:</strong> MOIA's AD MaaS platform</p>
+                        <p><strong class="text-slate-900">Deployments:</strong> Hamburg, Berlin, Oslo (2026), LA (Uber)</p>
+                    </div>
+                </div>
+
+                <!-- Pony.ai -->
+                <div class="glass-card overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-red-500 to-red-700 p-4 text-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">Pony.ai</h3>
+                            <span class="text-2xl">🇨🇳</span>
+                        </div>
+                        <p class="text-red-100 text-sm font-medium">China's Global Contender</p>
+                    </div>
+                    <div class="p-5 flex-1 text-sm text-slate-700 space-y-3">
+                        <p><strong class="text-slate-900">Who:</strong> Founded 2016, IPO'd on Nasdaq Nov 2024</p>
+                        <p><strong class="text-slate-900">What they do:</strong> Full-stack "Virtual Driver" for robotaxis & trucks.</p>
+                        <p><strong class="text-slate-900">Compute:</strong> NVIDIA DRIVE Orin</p>
+                        <p><strong class="text-slate-900">Reach:</strong> China, Middle East, Europe, Singapore, S. Korea</p>
+                        <p><strong class="text-slate-900">Trucking:</strong> Gen-4 mass production with SANY + Dongfeng (2026).</p>
+                    </div>
+                </div>
+                
+                <!-- WeRide -->
+                <div class="glass-card overflow-hidden flex flex-col md:col-span-2 lg:col-span-2">
+                    <div class="bg-gradient-to-r from-teal-500 to-teal-700 p-4 text-white">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold">WeRide</h3>
+                            <span class="text-2xl">🇨🇳</span>
+                        </div>
+                        <p class="text-teal-100 text-sm font-medium">The Most Diverse AV Company in the World</p>
+                    </div>
+                    <div class="p-5 flex-1 text-sm text-slate-700 space-y-3 flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 space-y-3">
+                            <p><strong class="text-slate-900">Who:</strong> Founded 2017, Nasdaq listed</p>
+                            <p><strong class="text-slate-900">What they do:</strong> L4 autonomy across widest vehicle range (WeRide ONE platform).</p>
+                            <p><strong class="text-slate-900">Products:</strong> Robotaxi, Robobus, Robovan, Robosweeper, ADAS</p>
+                        </div>
+                        <div class="flex-1 space-y-3">
+                            <p><strong class="text-slate-900">Partners:</strong> Bosch, Renault, Grab, Uber (15 cities)</p>
+                            <p><strong class="text-slate-900">Cities:</strong> Guangzhou, Beijing, Abu Dhabi, Dubai, Riyadh, Zürich, Singapore, etc.</p>
+                            <p><strong class="text-slate-900">Data:</strong> 40M+ km real-world driving data.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Supplier Ecosystem -->
+        <section id="supplier-ecosystem" class="content-section max-w-5xl mx-auto hidden animation-fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-red-100 text-red-600 p-2 rounded-lg"><i class="fas fa-cogs text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Section 4: The Supplier Ecosystem</h2>
+            </div>
+            
+            <p class="text-slate-600 mb-6 font-medium">The major players don't build everything themselves. Here's who powers them behind the scenes.</p>
+
+            <!-- Compute Chips Table -->
+            <div class="glass-card mb-8 overflow-hidden">
+                <div class="bg-slate-100 p-4 border-b border-slate-200">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">🔩 Compute (AI Chips / SoCs)</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-xs uppercase text-slate-600">
+                            <tr>
+                                <th class="px-6 py-3">Supplier</th>
+                                <th class="px-6 py-3">Key Product</th>
+                                <th class="px-6 py-3">Who Uses It</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr><td class="px-6 py-3 font-semibold">NVIDIA</td><td class="px-6 py-3">DRIVE Orin, DRIVE Thor</td><td class="px-6 py-3 text-slate-600">Wayve, WeRide, Pony.ai, Aurora, Volvo, Toyota</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-3 font-semibold">Mobileye</td><td class="px-6 py-3">EyeQ6</td><td class="px-6 py-3 text-slate-600">MOIA/VW, BMW, Ford, Nissan, Zeekr</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Qualcomm</td><td class="px-6 py-3">Snapdragon Ride</td><td class="px-6 py-3 text-slate-600">Wayve (new), General OEM ADAS</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-3 font-semibold">Horizon Robotics 🇨🇳</td><td class="px-6 py-3">Journey 5/6</td><td class="px-6 py-3 text-slate-600">Chinese OEMs (~40-50% China market share)</td></tr>
+                            <tr><td class="px-6 py-3 font-semibold">Black Sesame 🇨🇳</td><td class="px-6 py-3">A1000, A2000</td><td class="px-6 py-3 text-slate-600">Chinese EV fleet vehicles</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 bg-blue-50 text-blue-800 text-xs text-center border-t border-blue-100">
+                    📊 The AV chip market is estimated at $15B in 2025, growing at ~25% per year through 2033.
+                </div>
+            </div>
+
+            <!-- LiDAR Table -->
+            <div class="glass-card mb-8 overflow-hidden">
+                <div class="bg-slate-100 p-4 border-b border-slate-200">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">🔵 LiDAR Sensors</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-xs uppercase text-slate-600">
+                            <tr>
+                                <th class="px-4 py-3">Supplier</th>
+                                <th class="px-4 py-3">Country</th>
+                                <th class="px-4 py-3">Key Distinction</th>
+                                <th class="px-4 py-3">Key Customers</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="bg-red-50"><td class="px-4 py-3 font-bold text-red-700">Hesai</td><td class="px-4 py-3">🇨🇳</td><td class="px-4 py-3 text-slate-700">61% of global L4 robotaxi LiDAR (8 of top 10 companies)</td><td class="px-4 py-3 text-slate-600">WeRide, Pony.ai, Momenta, Zoox, Aurora</td></tr>
+                            <tr><td class="px-4 py-3 font-semibold">Innoviz</td><td class="px-4 py-3">🇮🇱</td><td class="px-4 py-3 text-slate-600">Solid-state, behind-windshield integration</td><td class="px-4 py-3 text-slate-600">BMW, Mobileye, VW/CARIAD</td></tr>
+                            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">Luminar</td><td class="px-4 py-3">🇺🇸</td><td class="px-4 py-3 text-slate-600">Long-range, high-channel-count</td><td class="px-4 py-3 text-slate-600">Volvo, Mercedes</td></tr>
+                            <tr><td class="px-4 py-3 font-semibold">RoboSense</td><td class="px-4 py-3">🇨🇳</td><td class="px-4 py-3 text-slate-600">Digital LiDAR, NVIDIA DRIVE compatible</td><td class="px-4 py-3 text-slate-600">Chinese OEMs</td></tr>
+                            <tr class="bg-slate-50"><td class="px-4 py-3 font-semibold">Valeo</td><td class="px-4 py-3">🇫🇷</td><td class="px-4 py-3 text-slate-600">SCALA series; 200K+ units in production</td><td class="px-4 py-3 text-slate-600">European OEMs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 bg-red-50 text-red-800 text-xs text-center border-t border-red-100 flex items-center justify-center gap-2">
+                    <i class="fas fa-exclamation-triangle"></i> Supply chain risk: The majority of the world's L4 robotaxi LiDAR comes from one Chinese company (Hesai).
+                </div>
+            </div>
+
+            <!-- Other Ecosystem -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-card p-5">
+                    <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-map-marked-alt text-blue-500"></i> HD Maps</h4>
+                    <p class="text-xs text-slate-600"><strong>HERE Technologies, TomTom</strong><br>Provide centimetre-level maps for map-dependent AV systems.</p>
+                </div>
+                <div class="glass-card p-5">
+                    <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-industry text-purple-500"></i> Tier-1 Integrators</h4>
+                    <p class="text-xs text-slate-600"><strong>Bosch, Continental, ZF, Magna, Valeo, Aptiv</strong><br>Integrate sensor suites at production scale. (Bosch also invests in WeRide).</p>
+                </div>
+                <div class="glass-card p-5">
+                    <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-cloud text-sky-500"></i> Cloud Infra</h4>
+                    <ul class="text-xs text-slate-600 space-y-1">
+                        <li><strong>Azure:</strong> Wayve's training</li>
+                        <li><strong>Tencent:</strong> Pony.ai simulation</li>
+                        <li><strong>NVIDIA Cosmos:</strong> Uber AI data factory</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Deployment Layer -->
+        <section id="deployment-layer" class="content-section max-w-5xl mx-auto hidden animation-fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-purple-100 text-purple-600 p-2 rounded-lg"><i class="fas fa-route text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Section 5: The Deployment Layer</h2>
+            </div>
+            
+            <div class="glass-card p-8 bg-slate-900 text-white relative overflow-hidden">
+                <!-- Background decoration -->
+                <div class="absolute -right-20 -top-20 opacity-10">
+                    <i class="fab fa-uber text-9xl"></i>
+                </div>
+                
+                <h3 class="text-3xl font-bold mb-4 flex items-center gap-3">Uber: The Universal AV Network</h3>
+                <p class="text-slate-300 text-lg mb-6 max-w-3xl leading-relaxed">
+                    One of the most underreported dynamics is how Uber has become the common deployment layer for almost every AV company. Rather than building consumer apps from scratch, they are routing through Uber's 150M+ monthly users.
+                </p>
+
+                <div class="bg-white/10 rounded-xl p-6 backdrop-blur-sm mb-6 border border-white/20">
+                    <h4 class="font-semibold text-slate-200 mb-4 uppercase tracking-wider text-sm">Current AV Partners on Uber:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> Waymo (SF, Austin, Atlanta)</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> WeRide (Abu Dhabi, Dubai + 15 planned)</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> Pony.ai (Middle East)</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> Wayve (London trials 2026)</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> MOIA / VW (Los Angeles)</div>
+                        <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-400"></i> Avride, May Mobility, Momenta</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-black/30 p-4 rounded-lg text-center border border-white/10">
+                        <div class="text-3xl font-bold text-white mb-1">1.5 Million</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">AV Trips/Year (Q4 2024 Run Rate)</div>
+                    </div>
+                    <div class="bg-black/30 p-4 rounded-lg text-center border border-white/10">
+                        <div class="text-3xl font-bold text-white mb-1">100,000</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">AVs Targeted on Platform by 2027</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Connectivity -->
+        <section id="connectivity" class="content-section max-w-5xl mx-auto hidden animation-fade-in pb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-teal-100 text-teal-600 p-2 rounded-lg"><i class="fas fa-wifi text-xl"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Section 6: Connectivity Needs</h2>
+            </div>
+            
+            <div class="glass-card p-6 mb-8 border-l-4 border-teal-500">
+                <p class="text-slate-700 font-medium">Unlike regular connected vehicles, Robotaxis operate as real-time distributed robotic systems. Connectivity is no longer a supporting feature; it is a <strong class="text-teal-700">safety-critical control layer</strong>.</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-4">Regular Vehicles vs. Robotaxis</h3>
+            <div class="glass-card overflow-hidden mb-8">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-800 text-white text-xs">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold w-1/4">Use Case</th>
+                                <th class="px-4 py-3 font-semibold w-1/4">🚗 Regular Connected</th>
+                                <th class="px-4 py-3 font-semibold w-1/4">🤖 Robotaxis (L4)</th>
+                                <th class="px-4 py-3 font-semibold w-1/4 text-teal-300">Connectivity Implications</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr><td class="px-4 py-3 font-semibold bg-slate-50">Telemetry & Monitoring</td><td class="px-4 py-3 text-slate-600 text-xs">Periodic basic diagnostics.</td><td class="px-4 py-3 text-slate-800 text-xs font-medium">Continuous live streaming of health & sensors.</td><td class="px-4 py-3 text-teal-700 text-xs bg-teal-50">Always-on, high reliability.</td></tr>
+                            <tr><td class="px-4 py-3 font-semibold bg-slate-50">Video Streaming</td><td class="px-4 py-3 text-slate-600 text-xs">Infotainment, dashcam. Not safety-critical.</td><td class="px-4 py-3 text-slate-800 text-xs font-medium">Multi-camera live streaming for remote ops.</td><td class="px-4 py-3 text-teal-700 text-xs bg-teal-50">High uplink (10-50 Mbps), low latency.</td></tr>
+                            <tr><td class="px-4 py-3 font-semibold bg-slate-50">Remote Assistance</td><td class="px-4 py-3 text-slate-600 text-xs">N/A. Driver responsible.</td><td class="px-4 py-3 text-slate-800 text-xs font-medium">Operators assist in edge cases, remote driving.</td><td class="px-4 py-3 text-teal-700 text-xs bg-teal-50">Ultra-low latency, zero packet loss.</td></tr>
+                            <tr><td class="px-4 py-3 font-semibold bg-slate-50">TCU Architecture</td><td class="px-4 py-3 text-slate-600 text-xs">Single TCU/SIM.</td><td class="px-4 py-3 text-slate-800 text-xs font-medium">Multiple TCUs/modems for redundancy.</td><td class="px-4 py-3 text-teal-700 text-xs bg-teal-50">Hardware-level redundancy, failover.</td></tr>
+                            <tr><td class="px-4 py-3 font-semibold bg-slate-50">Business Impact of Failure</td><td class="px-4 py-3 text-slate-600 text-xs">Degraded UX (buffering).</td><td class="px-4 py-3 text-slate-800 text-xs font-bold text-red-600">Safety risks, operational downtime.</td><td class="px-4 py-3 text-teal-700 text-xs bg-teal-50">Guaranteed SLAs, fail-safe mechanisms.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-4">The Numbers That Define the Challenge</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+                <div class="glass-card p-4 text-center border-t-4 border-blue-500">
+                    <div class="text-xl md:text-2xl font-bold text-blue-600 mb-1">~10 GB</div>
+                    <div class="text-xs text-slate-500 uppercase">Data/Min (Active)</div>
+                </div>
+                <div class="glass-card p-4 text-center border-t-4 border-red-500">
+                    <div class="text-xl md:text-2xl font-bold text-red-600 mb-1">&le;100 ms</div>
+                    <div class="text-xs text-slate-500 uppercase">Uplink Latency</div>
+                </div>
+                <div class="glass-card p-4 text-center border-t-4 border-orange-500">
+                    <div class="text-xl md:text-2xl font-bold text-orange-600 mb-1">&le;20 ms</div>
+                    <div class="text-xs text-slate-500 uppercase">Downlink (Control)</div>
+                </div>
+                <div class="glass-card p-4 text-center border-t-4 border-green-500">
+                    <div class="text-xl md:text-2xl font-bold text-green-600 mb-1">10-50 Mbps</div>
+                    <div class="text-xs text-slate-500 uppercase">Video Bandwidth</div>
+                </div>
+                <div class="glass-card p-4 text-center border-t-4 border-purple-500 col-span-2 md:col-span-1">
+                    <div class="text-xl md:text-2xl font-bold text-purple-600 mb-1">99.99%+</div>
+                    <div class="text-xs text-slate-500 uppercase">Uptime Required</div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-4">Key 5G Capabilities for AVs</h3>
+            <p class="text-sm text-slate-600 mb-4">4G networks can barely support basic monitoring. Full teleoperation strictly requires 5G.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card p-5 bg-gradient-to-br from-white to-teal-50">
+                    <h4 class="font-bold text-teal-800 mb-2">URLLC</h4>
+                    <p class="text-xs text-slate-700"><strong>Ultra-Reliable Low-Latency Comms:</strong> Designed for safety-critical apps. Sub-10ms latency makes real-time teleop viable.</p>
+                </div>
+                <div class="glass-card p-5 bg-gradient-to-br from-white to-teal-50">
+                    <h4 class="font-bold text-teal-800 mb-2">Network Slicing</h4>
+                    <p class="text-xs text-slate-700">Dedicated "slice" of the 5G network with guaranteed bandwidth reserved for AV traffic. No sharing with consumer peak traffic.</p>
+                </div>
+                <div class="glass-card p-5 bg-gradient-to-br from-white to-teal-50">
+                    <h4 class="font-bold text-teal-800 mb-2">MEC (Edge Computing)</h4>
+                    <p class="text-xs text-slate-700">Puts compute capacity at the base of the cell tower itself. Keeps processing at network edge for &lt;20ms latency.</p>
+                </div>
+                <div class="glass-card p-5 bg-gradient-to-br from-white to-teal-50">
+                    <h4 class="font-bold text-teal-800 mb-2">5G SA (Standalone Core)</h4>
+                    <p class="text-xs text-slate-700">Enables true slicing, URLLC, and QoS. Most markets are still transitioning from NSA to SA (a genuine deployment bottleneck).</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-slate-800 text-white p-6 rounded-xl text-center shadow-lg">
+                <p class="text-lg">Robotaxi connectivity is no longer a commodity.<br><span class="text-teal-400 font-bold">It is core operational infrastructure.</span></p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navigation Logic
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('opacity-100');
+            });
+            
+            // Show target section with simple fade
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before changing opacity
+            setTimeout(() => {
+                target.classList.add('opacity-100');
+            }, 10);
+
+            // Update nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-50');
+            });
+            
+            // Find and activate the clicked button based on onclick attribute
+            const clickedBtn = Array.from(navBtns).find(btn => btn.getAttribute('onclick') === `showSection('${sectionId}')`);
+            if (clickedBtn) {
+                clickedBtn.classList.add('active', 'bg-blue-50');
+            }
+
+            // Close mobile menu if open
+            const sidebar = document.getElementById('sidebar');
+            if(window.innerWidth < 768 && !sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.add('-translate-x-full');
+            }
+            
+            // Scroll to top
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Initialize first section
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add custom animation class
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .animation-fade-in {
+                    opacity: 0;
+                    transition: opacity 0.4s ease-in-out;
+                }
+                .opacity-100 { opacity: 1; }
+            `;
+            document.head.appendChild(style);
+            
+            // Start at intro
+            showSection('intro');
+        });
+    </script>
+</body>
+</html>
