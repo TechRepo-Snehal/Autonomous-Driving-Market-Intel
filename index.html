@@ -30,7 +30,7 @@
 
     <style>
         body {
-            background-color: #f8fafc; /* Light slate background */
+            background-color: #e2e8f0; /* Deeper slate background for card contrast */
             color: #334155;
             overflow: hidden; /* Locks body scroll */
         }
@@ -56,8 +56,8 @@
 
         /* Glass Panels (Light Mode) */
         .glass-panel {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: #f1f5f9; /* Soft slate instead of pure white */
+            border: 1px solid #cbd5e1;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             transition: all 0.3s ease;
         }
@@ -90,8 +90,8 @@
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f8fafc; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #00E5A3; }
         
         .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
@@ -102,9 +102,9 @@
 <body class="h-screen flex overflow-hidden">
 
     <!-- Mobile Header -->
-    <div class="md:hidden fixed top-0 w-full bg-white border-b border-slate-200 z-50 px-4 py-4 flex justify-between items-center shadow-sm">
+    <div class="md:hidden fixed top-0 w-full bg-slate-100 border-b border-slate-300 z-50 px-4 py-4 flex justify-between items-center shadow-sm">
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded border border-slate-200 bg-slate-900 flex items-center justify-center text-cubic-cyan"><i class="fas fa-satellite-dish text-sm"></i></div>
+            <div class="w-8 h-8 rounded border border-slate-300 bg-slate-900 flex items-center justify-center text-cubic-cyan"><i class="fas fa-satellite-dish text-sm"></i></div>
             <h1 class="font-bold text-lg text-slate-900 truncate">AD Market Intel</h1>
         </div>
         <button id="mobile-menu-btn" class="text-slate-500 hover:text-slate-900 focus:outline-none transition-colors">
@@ -113,8 +113,8 @@
     </div>
 
     <!-- SIDEBAR NAVIGATION (Fixed/Sticky behavior handled by flex layout) -->
-    <aside id="sidebar" class="w-72 flex-shrink-0 bg-white border-r border-slate-200 h-full flex flex-col z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 fixed md:relative shadow-xl md:shadow-none">
-        <div class="p-6 border-b border-slate-100 flex items-center gap-4">
+    <aside id="sidebar" class="w-72 flex-shrink-0 bg-slate-100 border-r border-slate-300 h-full flex flex-col z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-300 fixed md:relative shadow-xl md:shadow-none">
+        <div class="p-6 border-b border-slate-200 flex items-center gap-4">
             <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center shadow-md">
                 <i class="fas fa-satellite-dish text-cubic-cyan text-xl"></i>
             </div>
@@ -154,7 +154,7 @@
             </nav>
         </div>
         
-        <div class="p-6 bg-slate-50 border-t border-slate-200 flex items-center gap-3">
+        <div class="p-6 bg-slate-200 border-t border-slate-300 flex items-center gap-3">
             <div class="w-8 h-8 bg-slate-900 rounded-md flex items-center justify-center text-cubic-cyan shadow-sm">
                 <i class="fas fa-terminal text-xs"></i>
             </div>
@@ -169,22 +169,22 @@
     <main class="flex-1 h-full p-6 md:p-12 overflow-y-auto pt-24 md:pt-12 relative" id="main-content">
         
         <!-- Subtle background dot pattern for light theme -->
-        <div class="absolute inset-0 opacity-[0.4] pointer-events-none" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute inset-0 opacity-[0.4] pointer-events-none" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 24px 24px;"></div>
         
-        <div class="max-w-6xl mx-auto relative z-10">
+        <div class="max-w-6xl mx-auto relative z-10 pb-20">
             
             <!-- SECTION 0: Overview (Hero) -->
             <section id="intro" class="content-section active">
                 <!-- Hero Card -->
-                <div class="bg-white rounded-2xl p-8 md:p-12 text-slate-900 mb-10 overflow-hidden relative flex flex-col md:flex-row items-center gap-8 border border-slate-200 shadow-xl">
+                <div class="bg-slate-100 rounded-2xl p-8 md:p-12 text-slate-900 mb-10 overflow-hidden relative flex flex-col md:flex-row items-center gap-8 border border-slate-300 shadow-xl">
                     
-                    <!-- Slanted Background Element (Subtle on light mode) -->
+                    <!-- Slanted Background Element -->
                     <div class="cubic-shape w-64 h-[200%] -top-1/2 right-0 opacity-[0.05] blur-xl"></div>
                     <div class="cubic-shape w-24 h-[150%] -top-1/4 right-32 opacity-10"></div>
 
                     <div class="flex-1 z-10">
                         <h2 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-slate-900">
-                            Autonomous Driving <br><span class="text-slate-500 border-b-4 border-cubic-cyan pb-1">Market Intelligence</span>
+                            Autonomous Driving <br><span class="text-slate-600 border-b-4 border-cubic-cyan pb-1">Market Intelligence</span>
                         </h2>
                         <p class="text-slate-600 text-lg max-w-xl leading-relaxed mb-8">
                             A layman's guide to the technology, the companies, and the connectivity powering the autonomous driving revolution.
@@ -194,33 +194,24 @@
                         </button>
                     </div>
 
-                    <!-- Custom SVG Robotaxi Illustration (Light Theme Adjusted) -->
+                    <!-- Custom SVG Robotaxi Illustration -->
                     <div class="w-full md:w-1/2 max-w-md z-10 drop-shadow-xl">
                         <svg viewBox="0 0 600 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-                            <!-- Glowing Ground -->
                             <ellipse cx="300" cy="300" rx="200" ry="15" fill="#00E5A3" opacity="0.2" filter="blur(10px)"/>
-                            <!-- Road Lines -->
-                            <path d="M50 320 L550 320" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="30 20"/>
-                            <!-- Car Body Bottom -->
-                            <path d="M120 280 C120 280 100 240 100 220 L500 220 C500 240 480 280 480 280 L120 280 Z" fill="#1e293b"/>
-                            <!-- Car Body Top (Cabin) -->
-                            <path d="M150 220 L200 130 C220 100 380 100 400 130 L450 220 Z" fill="#f8fafc"/>
-                            <path d="M170 220 L210 140 C220 120 380 120 390 140 L430 220 Z" fill="#0f172a"/> <!-- Windows -->
-                            <!-- Side panel accent -->
+                            <path d="M50 320 L550 320" stroke="#94a3b8" stroke-width="4" stroke-dasharray="30 20"/>
+                            <path d="M120 280 C120 280 100 240 100 220 L500 220 C500 240 480 280 480 280 L120 280 Z" fill="#334155"/>
+                            <path d="M150 220 L200 130 C220 100 380 100 400 130 L450 220 Z" fill="#f1f5f9"/>
+                            <path d="M170 220 L210 140 C220 120 380 120 390 140 L430 220 Z" fill="#0f172a"/>
                             <path d="M130 250 L470 250" stroke="#00E5A3" stroke-width="2" opacity="0.8"/>
-                            <!-- Wheels -->
                             <circle cx="180" cy="280" r="35" fill="#0f172a" stroke="#cbd5e1" stroke-width="6"/>
                             <circle cx="420" cy="280" r="35" fill="#0f172a" stroke="#cbd5e1" stroke-width="6"/>
                             <circle cx="180" cy="280" r="12" fill="#00E5A3" opacity="0.8"/>
                             <circle cx="420" cy="280" r="12" fill="#00E5A3" opacity="0.8"/>
-                            <!-- LiDAR Pod on Roof -->
                             <rect x="260" y="80" width="80" height="30" rx="4" fill="#1e293b" stroke="#0f172a"/>
                             <rect x="275" y="65" width="50" height="15" fill="#00E5A3"/>
-                            <!-- LiDAR Beams (Animated) -->
                             <path d="M300 70 L150 20 M300 70 L450 20" stroke="#00E5A3" stroke-width="3" stroke-dasharray="8 8" opacity="1">
                                 <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite"/>
                             </path>
-                            <!-- Headlights/Taillights -->
                             <path d="M100 230 L110 230 L110 250 L100 250 Z" fill="#ef4444" filter="blur(2px)"/>
                             <path d="M490 230 L500 230 L500 250 L490 250 Z" fill="#f8fafc" filter="blur(3px)"/>
                         </svg>
@@ -235,49 +226,56 @@
                     <p class="text-slate-600 mb-8 text-lg">This platform is designed to deliver a simplistic, foundational understanding of the autonomous driving market, making complex concepts accessible for everyone. It breaks down the industry into key areas:</p>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        <div class="bg-white p-5 border border-slate-200 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('tech-stack')">
+                        <div class="bg-slate-200 p-5 border border-slate-300 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('tech-stack')">
                             <div class="bg-slate-900 text-cubic-cyan w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-md">1</div>
                             <div>
                                 <span class="font-bold text-slate-900 block mb-1">Technology Stack</span>
-                                <span class="text-xs text-slate-500">From sensors to software logic.</span>
+                                <span class="text-xs text-slate-600">From sensors to software logic.</span>
                             </div>
                         </div>
-                        <div class="bg-white p-5 border border-slate-200 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('foundation-models')">
+                        <div class="bg-slate-200 p-5 border border-slate-300 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('foundation-models')">
                             <div class="bg-slate-900 text-cubic-cyan w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-md">2</div>
                             <div>
                                 <span class="font-bold text-slate-900 block mb-1">Foundation Models</span>
-                                <span class="text-xs text-slate-500">The "brains" reasoning the road.</span>
+                                <span class="text-xs text-slate-600">The "brains" reasoning the road.</span>
                             </div>
                         </div>
-                        <div class="bg-white p-5 border border-slate-200 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('major-players')">
+                        <div class="bg-slate-200 p-5 border border-slate-300 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('major-players')">
                             <div class="bg-slate-900 text-cubic-cyan w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-md">3</div>
                             <div>
                                 <span class="font-bold text-slate-900 block mb-1">The Major Players</span>
-                                <span class="text-xs text-slate-500">Titans competing for the streets.</span>
+                                <span class="text-xs text-slate-600">Titans competing for the streets.</span>
                             </div>
                         </div>
-                        <div class="bg-white p-5 border border-slate-200 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('supplier-ecosystem')">
+                        <div class="bg-slate-200 p-5 border border-slate-300 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('supplier-ecosystem')">
                             <div class="bg-slate-900 text-cubic-cyan w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-md">4</div>
                             <div>
                                 <span class="font-bold text-slate-900 block mb-1">Key Suppliers</span>
-                                <span class="text-xs text-slate-500">The hardware/software backbone.</span>
+                                <span class="text-xs text-slate-600">The hardware/software backbone.</span>
                             </div>
                         </div>
-                        <div class="bg-white p-5 border border-slate-200 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('business-models')">
+                        <div class="bg-slate-200 p-5 border border-slate-300 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('business-models')">
                             <div class="bg-slate-900 text-cubic-cyan w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-md">5</div>
                             <div>
                                 <span class="font-bold text-slate-900 block mb-1">Business Models</span>
-                                <span class="text-xs text-slate-500">How the industry makes money.</span>
+                                <span class="text-xs text-slate-600">How the industry makes money.</span>
                             </div>
                         </div>
-                        <div class="bg-white p-5 border border-slate-200 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('connectivity')">
+                        <div class="bg-slate-200 p-5 border border-slate-300 rounded-xl flex items-start gap-4 hover:border-slate-400 transition-colors cursor-pointer group shadow-sm" onclick="showSection('connectivity')">
                             <div class="bg-slate-900 text-cubic-cyan w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-md">6</div>
                             <div>
                                 <span class="font-bold text-slate-900 block mb-1">Connectivity Needs</span>
-                                <span class="text-xs text-slate-500">The 5G infrastructure lifeline.</span>
+                                <span class="text-xs text-slate-600">The 5G infrastructure lifeline.</span>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('big-picture')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: The Big Picture <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -289,71 +287,71 @@
                 </div>
                 
                 <div class="glass-panel p-8 mb-10 rounded-xl">
-                    <h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-4">The Evolution of the Automobile</h3>
-                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-300 pb-4">The Evolution of the Automobile</h3>
+                    <p class="text-slate-700 mb-6 leading-relaxed text-lg">
                         For a century, driving was purely mechanical—humans pulled levers and turned wheels. Then came the electronic era of cruise control and lane assist. Today, we are in the autonomous revolution. We've evolved to the current state of <strong class="text-slate-900">L4 autonomy</strong>, where the software is the driver, picking up passengers daily in commercial robotaxis across major cities. 
                     </p>
                     
-                    <div class="bg-slate-50 border border-slate-200 p-6 mb-6 rounded-xl relative overflow-hidden">
+                    <div class="bg-slate-200 border border-slate-300 p-6 mb-6 rounded-xl relative overflow-hidden">
                         <div class="flex items-center gap-4 mb-3 relative z-10">
                             <div class="w-10 h-10 bg-slate-900 rounded-lg flex items-center justify-center text-cubic-cyan shadow-md"><i class="fas fa-rocket text-lg"></i></div>
                             <h4 class="text-xl font-bold text-slate-900">The Arrival of L5-Ready Hardware</h4>
                         </div>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-4 relative z-10">
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4 relative z-10">
                             But the evolution doesn't stop there. We are now seeing the first glimpses of fully <strong class="text-slate-900">L5-ready vehicles</strong>. These are purpose-built machines that have completely eliminated the steering wheel and pedals, recognizing that humans will never need to drive them. Examples include:
                         </p>
                         <div class="flex flex-wrap gap-3 relative z-10">
-                            <span class="px-4 py-2 bg-white border border-slate-200 text-xs font-bold text-slate-700 rounded-md shadow-sm">Zoox (Symmetrical Carriage)</span>
-                            <span class="px-4 py-2 bg-white border border-slate-200 text-xs font-bold text-slate-700 rounded-md shadow-sm">Tesla Cybercab</span>
-                            <span class="px-4 py-2 bg-white border border-slate-200 text-xs font-bold text-slate-700 rounded-md shadow-sm">Tensor Robocar</span>
-                            <span class="px-4 py-2 bg-white border border-slate-200 text-xs font-bold text-slate-700 rounded-md shadow-sm">Glydways (Urban Pods)</span>
+                            <span class="px-4 py-2 bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 rounded-md shadow-sm">Zoox (Symmetrical Carriage)</span>
+                            <span class="px-4 py-2 bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 rounded-md shadow-sm">Tesla Cybercab</span>
+                            <span class="px-4 py-2 bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 rounded-md shadow-sm">Tensor Robocar</span>
+                            <span class="px-4 py-2 bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 rounded-md shadow-sm">Glydways (Urban Pods)</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="glass-panel p-8 rounded-xl">
-                    <div class="flex justify-between items-end mb-6 border-b border-slate-100 pb-4">
+                    <div class="flex justify-between items-end mb-6 border-b border-slate-300 pb-4">
                         <div>
                             <h4 class="text-2xl font-bold text-slate-900 mb-2">The SAE Autonomy Levels</h4>
-                            <p class="text-slate-500">The Industry's Universal Language. To make sure everyone—engineers, regulators, and riders—is on the same page, this is the standard for defining exactly who is the boss: you or the car.</p>
+                            <p class="text-slate-600">The Industry's Universal Language. To make sure everyone—engineers, regulators, and riders—is on the same page, this is the standard for defining exactly who is the boss: you or the car.</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 gap-4">
-                        <div class="flex items-center bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors group shadow-sm">
-                            <div class="w-16 h-16 flex-shrink-0 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-center mr-4">
-                                <span class="font-black text-slate-400 text-xl">L0</span>
+                        <div class="flex items-center bg-slate-100 p-4 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors group shadow-sm">
+                            <div class="w-16 h-16 flex-shrink-0 bg-slate-200 rounded-lg border border-slate-300 flex flex-col items-center justify-center mr-4">
+                                <span class="font-black text-slate-500 text-xl">L0</span>
                             </div>
                             <div class="flex-1">
-                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"You're the Boss" <span class="text-[10px] bg-slate-100 rounded border border-slate-200 text-slate-500 px-2 py-0.5 uppercase">No Automation</span></h5>
-                                <p class="text-sm text-slate-500 mt-1">Zero automation. You steer, you brake, you sweat.</p>
+                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"You're the Boss" <span class="text-[10px] bg-slate-200 rounded border border-slate-300 text-slate-600 px-2 py-0.5 uppercase">No Automation</span></h5>
+                                <p class="text-sm text-slate-600 mt-1">Zero automation. You steer, you brake, you sweat.</p>
                             </div>
                         </div>
 
-                        <div class="flex items-center bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors group shadow-sm">
-                            <div class="w-16 h-16 flex-shrink-0 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-center mr-4">
-                                <span class="font-black text-slate-500 text-xl">L1/2</span>
+                        <div class="flex items-center bg-slate-100 p-4 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors group shadow-sm">
+                            <div class="w-16 h-16 flex-shrink-0 bg-slate-200 rounded-lg border border-slate-300 flex flex-col items-center justify-center mr-4">
+                                <span class="font-black text-slate-600 text-xl">L1/2</span>
                             </div>
                             <div class="flex-1">
-                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"Hands-on / Hands-off, Eyes-on" <span class="text-[10px] bg-slate-100 rounded border border-slate-200 text-slate-500 px-2 py-0.5 uppercase">ADAS</span></h5>
-                                <p class="text-sm text-slate-500 mt-1">The car helps steer or keep your speed (cruise control), but if you look away, you crash. You're still driving!</p>
+                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"Hands-on / Hands-off, Eyes-on" <span class="text-[10px] bg-slate-200 rounded border border-slate-300 text-slate-600 px-2 py-0.5 uppercase">ADAS</span></h5>
+                                <p class="text-sm text-slate-600 mt-1">The car helps steer or keep your speed (cruise control), but if you look away, you crash. You're still driving!</p>
                             </div>
                         </div>
 
-                        <div class="flex items-center bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors group shadow-sm">
-                            <div class="w-16 h-16 flex-shrink-0 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-center mr-4">
-                                <span class="font-black text-slate-600 text-xl">L3</span>
+                        <div class="flex items-center bg-slate-100 p-4 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors group shadow-sm">
+                            <div class="w-16 h-16 flex-shrink-0 bg-slate-200 rounded-lg border border-slate-300 flex flex-col items-center justify-center mr-4">
+                                <span class="font-black text-slate-700 text-xl">L3</span>
                             </div>
                             <div class="flex-1">
-                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"Eyes-off (Sometimes)" <span class="text-[10px] bg-slate-100 rounded border border-slate-200 text-slate-500 px-2 py-0.5 uppercase">Conditional</span></h5>
-                                <p class="text-sm text-slate-500 mt-1">Conditional automation. You can watch a movie in a traffic jam, but be ready to grab the wheel if it beeps.</p>
+                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"Eyes-off (Sometimes)" <span class="text-[10px] bg-slate-200 rounded border border-slate-300 text-slate-600 px-2 py-0.5 uppercase">Conditional</span></h5>
+                                <p class="text-sm text-slate-600 mt-1">Conditional automation. You can watch a movie in a traffic jam, but be ready to grab the wheel if it beeps.</p>
                             </div>
                         </div>
 
                         <!-- Highlighted L4 -->
                         <div class="flex items-center bg-slate-900 rounded-xl p-4 border border-slate-800 shadow-xl relative overflow-hidden">
                             <div class="cubic-shape w-8 h-[200%] -top-1/2 -right-4 opacity-30"></div>
-                            <div class="w-16 h-16 flex-shrink-0 bg-white rounded-lg text-slate-900 flex flex-col items-center justify-center mr-4 z-10 shadow-inner">
+                            <div class="w-16 h-16 flex-shrink-0 bg-slate-100 rounded-lg text-slate-900 flex flex-col items-center justify-center mr-4 z-10 shadow-inner">
                                 <span class="font-black text-2xl">L4</span>
                             </div>
                             <div class="flex-1 z-10">
@@ -362,16 +360,23 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors group shadow-sm">
-                            <div class="w-16 h-16 flex-shrink-0 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center justify-center mr-4">
-                                <span class="font-black text-slate-600 text-xl">L5</span>
+                        <div class="flex items-center bg-slate-100 p-4 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors group shadow-sm">
+                            <div class="w-16 h-16 flex-shrink-0 bg-slate-200 rounded-lg border border-slate-300 flex flex-col items-center justify-center mr-4">
+                                <span class="font-black text-slate-700 text-xl">L5</span>
                             </div>
                             <div class="flex-1">
-                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"Steering-Wheel-Off" <span class="text-[10px] bg-slate-100 rounded border border-slate-200 text-slate-500 px-2 py-0.5 uppercase">Full Automation</span></h5>
-                                <p class="text-sm text-slate-500 mt-1">Total freedom. The car goes anywhere, in a blizzard or on a dirt road. Just get in and take a nap.</p>
+                                <h5 class="font-bold text-slate-900 flex items-center gap-2">"Steering-Wheel-Off" <span class="text-[10px] bg-slate-200 rounded border border-slate-300 text-slate-600 px-2 py-0.5 uppercase">Full Automation</span></h5>
+                                <p class="text-sm text-slate-600 mt-1">Total freedom. The car goes anywhere, in a blizzard or on a dirt road. Just get in and take a nap.</p>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('tech-stack')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: Technology Stack <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -382,26 +387,26 @@
                     <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">The Technology Stack</h2>
                 </div>
 
-                <div class="bg-white rounded-xl p-6 md:p-8 text-slate-900 mb-10 border border-slate-200 shadow-sm relative overflow-hidden">
-                    <p class="text-center font-medium text-lg md:text-xl text-slate-600 relative z-10">
+                <div class="bg-slate-100 rounded-xl p-6 md:p-8 text-slate-900 mb-10 border border-slate-300 shadow-sm relative overflow-hidden">
+                    <p class="text-center font-medium text-lg md:text-xl text-slate-700 relative z-10">
                         Every self-driving car does three things simultaneously, every second it's moving:
                     </p>
                     <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 mt-8 relative z-10">
                         <div class="flex flex-col items-center text-center">
                             <div class="w-16 h-16 rounded-xl bg-slate-900 flex items-center justify-center border border-slate-800 mb-3 text-cubic-cyan text-2xl shadow-md"><i class="fas fa-eye"></i></div>
-                            <span class="font-bold tracking-wider text-slate-800">SEE <br><span class="text-xs font-normal text-slate-500">The World</span></span>
+                            <span class="font-bold tracking-wider text-slate-900">SEE <br><span class="text-xs font-normal text-slate-600">The World</span></span>
                         </div>
-                        <i class="fas fa-chevron-right text-slate-300 text-2xl hidden md:block"></i>
-                        <i class="fas fa-chevron-down text-slate-300 text-2xl md:hidden"></i>
+                        <i class="fas fa-chevron-right text-slate-400 text-2xl hidden md:block"></i>
+                        <i class="fas fa-chevron-down text-slate-400 text-2xl md:hidden"></i>
                         <div class="flex flex-col items-center text-center">
                             <div class="w-16 h-16 rounded-xl bg-slate-900 flex items-center justify-center border border-slate-800 mb-3 text-cubic-cyan text-2xl shadow-md"><i class="fas fa-brain"></i></div>
-                            <span class="font-bold tracking-wider text-slate-800">UNDERSTAND <br><span class="text-xs font-normal text-slate-500">The Context</span></span>
+                            <span class="font-bold tracking-wider text-slate-900">UNDERSTAND <br><span class="text-xs font-normal text-slate-600">The Context</span></span>
                         </div>
-                        <i class="fas fa-chevron-right text-slate-300 text-2xl hidden md:block"></i>
-                        <i class="fas fa-chevron-down text-slate-300 text-2xl md:hidden"></i>
+                        <i class="fas fa-chevron-right text-slate-400 text-2xl hidden md:block"></i>
+                        <i class="fas fa-chevron-down text-slate-400 text-2xl md:hidden"></i>
                         <div class="flex flex-col items-center text-center">
                             <div class="w-16 h-16 rounded-xl bg-slate-900 flex items-center justify-center border border-slate-800 mb-3 text-cubic-cyan text-2xl shadow-md"><i class="fas fa-bullseye"></i></div>
-                            <span class="font-bold tracking-wider text-slate-800">DECIDE <br><span class="text-xs font-normal text-slate-500">The Action</span></span>
+                            <span class="font-bold tracking-wider text-slate-900">DECIDE <br><span class="text-xs font-normal text-slate-600">The Action</span></span>
                         </div>
                     </div>
                 </div>
@@ -409,34 +414,34 @@
                 <!-- Layer 1 -->
                 <div class="glass-panel rounded-xl p-8 mb-10">
                     <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="w-8 h-8 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 text-sm">L1</span> 
+                        <span class="w-8 h-8 rounded bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-600 text-sm">L1</span> 
                         Sensing (The Eyes)
                     </h3>
-                    <p class="text-sm text-slate-500 mb-6">Every L4 vehicle carries a combination of three sensor types that work together. <strong class="text-slate-800">The rule of L4:</strong> No single sensor is enough. All three work together (sensor fusion) so that if one fails, the system stays safe.</p>
+                    <p class="text-sm text-slate-600 mb-6">Every L4 vehicle carries a combination of three sensor types that work together. <strong class="text-slate-900">The rule of L4:</strong> No single sensor is enough. All three work together (sensor fusion) so that if one fails, the system stays safe.</p>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 hover:border-slate-400 transition-colors shadow-sm relative">
-                            <div class="absolute top-4 right-4 text-slate-200 text-4xl"><i class="fas fa-camera"></i></div>
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 hover:border-slate-400 transition-colors shadow-sm relative">
+                            <div class="absolute top-4 right-4 text-slate-300 text-4xl"><i class="fas fa-camera"></i></div>
                             <h4 class="font-bold text-lg mb-4 text-slate-900 relative z-10">Cameras</h4>
-                            <p class="text-xs text-slate-600 mb-4 h-10">Read signs, detect lane markings, recognise objects via semantic understanding.</p>
+                            <p class="text-xs text-slate-700 mb-4 h-10">Read signs, detect lane markings, recognise objects via semantic understanding.</p>
                             <div class="space-y-2 text-xs">
-                                <p class="flex items-start gap-2 bg-slate-50 rounded p-2 border border-slate-100 text-slate-700"><i class="fas fa-plus-circle text-emerald-500 mt-0.5"></i> <span>Cheap, rich visual detail.</span></p>
-                                <p class="flex items-start gap-2 bg-slate-50 rounded p-2 border border-slate-100 text-slate-700"><i class="fas fa-minus-circle text-red-500 mt-0.5"></i> <span>Can't measure depth accurately, fail in poor light/rain.</span></p>
+                                <p class="flex items-start gap-2 bg-slate-200 rounded p-2 border border-slate-300 text-slate-800"><i class="fas fa-plus-circle text-emerald-600 mt-0.5"></i> <span>Cheap, rich visual detail.</span></p>
+                                <p class="flex items-start gap-2 bg-slate-200 rounded p-2 border border-slate-300 text-slate-800"><i class="fas fa-minus-circle text-red-600 mt-0.5"></i> <span>Can't measure depth accurately, fail in poor light/rain.</span></p>
                             </div>
                         </div>
                         
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 hover:border-slate-400 transition-colors shadow-sm relative">
-                            <div class="absolute top-4 right-4 text-slate-200 text-4xl"><i class="fas fa-satellite-dish"></i></div>
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 hover:border-slate-400 transition-colors shadow-sm relative">
+                            <div class="absolute top-4 right-4 text-slate-300 text-4xl"><i class="fas fa-satellite-dish"></i></div>
                             <h4 class="font-bold text-lg mb-4 text-slate-900 relative z-10">Radar</h4>
-                            <p class="text-xs text-slate-600 mb-4 h-10">Bounce radio waves to measure speed and distance of moving objects.</p>
+                            <p class="text-xs text-slate-700 mb-4 h-10">Bounce radio waves to measure speed and distance of moving objects.</p>
                             <div class="space-y-2 text-xs">
-                                <p class="flex items-start gap-2 bg-slate-50 rounded p-2 border border-slate-100 text-slate-700"><i class="fas fa-plus-circle text-emerald-500 mt-0.5"></i> <span>Works in fog, rain, darkness (all-weather workhorse).</span></p>
-                                <p class="flex items-start gap-2 bg-slate-50 rounded p-2 border border-slate-100 text-slate-700"><i class="fas fa-minus-circle text-red-500 mt-0.5"></i> <span>Low resolution, can't tell a pedestrian from a bin.</span></p>
+                                <p class="flex items-start gap-2 bg-slate-200 rounded p-2 border border-slate-300 text-slate-800"><i class="fas fa-plus-circle text-emerald-600 mt-0.5"></i> <span>Works in fog, rain, darkness (all-weather workhorse).</span></p>
+                                <p class="flex items-start gap-2 bg-slate-200 rounded p-2 border border-slate-300 text-slate-800"><i class="fas fa-minus-circle text-red-600 mt-0.5"></i> <span>Low resolution, can't tell a pedestrian from a bin.</span></p>
                             </div>
                         </div>
                         
                         <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 shadow-lg relative overflow-hidden">
-                            <div class="absolute top-0 right-0 bg-white text-slate-900 text-[9px] font-bold px-2 py-1 rounded-bl-lg uppercase tracking-wider z-20">Critical for L4</div>
+                            <div class="absolute top-0 right-0 bg-slate-100 text-slate-900 text-[9px] font-bold px-2 py-1 rounded-bl-lg uppercase tracking-wider z-20">Critical for L4</div>
                             <div class="absolute -right-4 -bottom-4 text-slate-800 text-7xl"><i class="fas fa-wifi"></i></div>
                             <h4 class="font-bold text-lg mb-4 text-white relative z-10">LiDAR</h4>
                             <p class="text-xs text-slate-300 mb-4 h-10 relative z-10">Fire laser pulses to build a precise 3D map (point cloud) of everything around the car.</p>
@@ -451,17 +456,17 @@
                 <!-- Layer 2 -->
                 <div class="glass-panel rounded-xl p-8 mb-10">
                     <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                        <span class="w-8 h-8 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 text-sm">L2</span> 
+                        <span class="w-8 h-8 rounded bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-600 text-sm">L2</span> 
                         Onboard Compute (The Brain)
                     </h3>
                     <p class="text-slate-600 text-sm mb-6">Onboard compute forms the core intelligence layer. Unlike traditional vehicles, robotaxis rely entirely on onboard compute to perceive, decide, control, and ensure safety in real-time.</p>
                     
                     <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-                        <div class="lg:col-span-1 rounded-xl bg-slate-50 p-5 text-slate-900 flex flex-col justify-center border border-slate-200 shadow-sm">
-                            <h4 class="text-xs text-slate-500 uppercase font-bold tracking-widest mb-4 border-b border-slate-200 pb-2">Compute Needed</h4>
+                        <div class="lg:col-span-1 rounded-xl bg-slate-200 p-5 text-slate-900 flex flex-col justify-center border border-slate-300 shadow-sm">
+                            <h4 class="text-xs text-slate-600 uppercase font-bold tracking-widest mb-4 border-b border-slate-300 pb-2">Compute Needed</h4>
                             <div class="mb-4">
-                                <span class="text-[10px] text-slate-500 block mb-1">L2 ADAS</span>
-                                <div class="text-lg font-bold text-slate-800">~30–100 TOPS</div>
+                                <span class="text-[10px] text-slate-600 block mb-1">L2 ADAS</span>
+                                <div class="text-lg font-bold text-slate-900">~30–100 TOPS</div>
                             </div>
                             <div>
                                 <span class="text-[10px] text-slate-900 font-bold block mb-1">L4 ROBOTAXI</span>
@@ -470,28 +475,28 @@
                         </div>
                         
                         <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-400 transition-colors shadow-sm">
-                                <h5 class="font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">NVIDIA DRIVE</h5>
-                                <ul class="text-xs text-slate-600 space-y-2">
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> High-performance GPU</li>
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Supports end-to-end AI</li>
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Dominant in L4 space</li>
+                            <div class="rounded-xl border border-slate-300 bg-slate-100 p-5 hover:border-slate-400 transition-colors shadow-sm">
+                                <h5 class="font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">NVIDIA DRIVE</h5>
+                                <ul class="text-xs text-slate-700 space-y-2">
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> High-performance GPU</li>
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Supports end-to-end AI</li>
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Dominant in L4 space</li>
                                 </ul>
                             </div>
-                            <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-400 transition-colors shadow-sm">
-                                <h5 class="font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">Qualcomm Ride</h5>
-                                <ul class="text-xs text-slate-600 space-y-2">
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Energy-efficient, scalable</li>
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Integrated connectivity</li>
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Targeting L2+ to L4</li>
+                            <div class="rounded-xl border border-slate-300 bg-slate-100 p-5 hover:border-slate-400 transition-colors shadow-sm">
+                                <h5 class="font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">Qualcomm Ride</h5>
+                                <ul class="text-xs text-slate-700 space-y-2">
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Energy-efficient, scalable</li>
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Integrated connectivity</li>
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Targeting L2+ to L4</li>
                                 </ul>
                             </div>
-                            <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-400 transition-colors shadow-sm">
-                                <h5 class="font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">Mobileye EyeQ</h5>
-                                <ul class="text-xs text-slate-600 space-y-2">
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Specialised vision compute</li>
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> Cost optimization focus</li>
-                                    <li><i class="fas fa-check text-emerald-500 mr-1.5"></i> ADAS progressing to L4</li>
+                            <div class="rounded-xl border border-slate-300 bg-slate-100 p-5 hover:border-slate-400 transition-colors shadow-sm">
+                                <h5 class="font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">Mobileye EyeQ</h5>
+                                <ul class="text-xs text-slate-700 space-y-2">
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Specialised vision compute</li>
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> Cost optimization focus</li>
+                                    <li><i class="fas fa-check text-emerald-600 mr-1.5"></i> ADAS progressing to L4</li>
                                 </ul>
                             </div>
                         </div>
@@ -503,22 +508,22 @@
                     <!-- Layer 3 -->
                     <div class="glass-panel rounded-xl p-8">
                         <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                            <span class="w-8 h-8 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 text-sm">L3</span> 
+                            <span class="w-8 h-8 rounded bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-600 text-sm">L3</span> 
                             AI Software (The Mind)
                         </h3>
-                        <p class="text-sm text-slate-500 mb-6">The evolution of how the car "thinks".</p>
+                        <p class="text-sm text-slate-600 mb-6">The evolution of how the car "thinks".</p>
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-                                <h4 class="font-bold text-slate-900 uppercase mb-3 text-xs tracking-widest flex items-center gap-2"><div class="w-6 h-6 bg-slate-100 rounded flex items-center justify-center"><i class="fas fa-code text-slate-500"></i></div> AV 1.0 (Modular Code)</h4>
-                                <p class="text-sm text-slate-600 mb-4 leading-relaxed">Engineers manually write explicit software code ("If-Then" rules) to control the car in separate modules.</p>
-                                <div class="bg-slate-50 rounded-lg px-4 py-3 border border-slate-200 text-[10px] font-mono text-slate-700 font-bold mb-4 flex flex-wrap gap-2 items-center">
-                                    <span class="bg-white rounded px-2 py-1 border border-slate-200 shadow-sm">Perceive</span> &rarr; 
-                                    <span class="bg-white rounded px-2 py-1 border border-slate-200 shadow-sm">Predict</span> &rarr; 
-                                    <span class="bg-white rounded px-2 py-1 border border-slate-200 shadow-sm">Plan</span> &rarr; 
-                                    <span class="bg-white rounded px-2 py-1 border border-slate-200 shadow-sm">Control</span>
+                            <div class="bg-slate-100 rounded-xl p-6 border border-slate-300 shadow-sm">
+                                <h4 class="font-bold text-slate-900 uppercase mb-3 text-xs tracking-widest flex items-center gap-2"><div class="w-6 h-6 bg-slate-200 rounded flex items-center justify-center"><i class="fas fa-code text-slate-600"></i></div> AV 1.0 (Modular Code)</h4>
+                                <p class="text-sm text-slate-700 mb-4 leading-relaxed">Engineers manually write explicit software code ("If-Then" rules) to control the car in separate modules.</p>
+                                <div class="bg-slate-200 rounded-lg px-4 py-3 border border-slate-300 text-[10px] font-mono text-slate-800 font-bold mb-4 flex flex-wrap gap-2 items-center">
+                                    <span class="bg-slate-100 rounded px-2 py-1 border border-slate-300 shadow-sm">Perceive</span> &rarr; 
+                                    <span class="bg-slate-100 rounded px-2 py-1 border border-slate-300 shadow-sm">Predict</span> &rarr; 
+                                    <span class="bg-slate-100 rounded px-2 py-1 border border-slate-300 shadow-sm">Plan</span> &rarr; 
+                                    <span class="bg-slate-100 rounded px-2 py-1 border border-slate-300 shadow-sm">Control</span>
                                 </div>
-                                <div class="text-xs rounded-lg bg-orange-50 text-orange-800 p-3 border border-orange-100">
+                                <div class="text-xs rounded-lg bg-orange-100 text-orange-900 p-3 border border-orange-200">
                                     <i class="fas fa-exclamation-triangle mr-1"></i> <strong>The catch:</strong> It's brittle. If the car encounters an unpredictable edge case it wasn't coded for, the logic breaks.
                                 </div>
                             </div>
@@ -529,7 +534,7 @@
                                 <p class="text-sm text-slate-300 mb-4 leading-relaxed relative z-10">Neural networks replace human-written rules. The AI learns how to drive purely from experiencing millions of real-world miles.</p>
                                 <div class="bg-slate-800 rounded-lg px-4 py-3 border border-slate-700 text-[10px] font-mono text-white font-bold mb-4 flex flex-wrap gap-2 items-center relative z-10">
                                     <span class="bg-slate-900 rounded px-2 py-1 border border-slate-700 shadow-sm">Raw Sensor Data</span> &rarr; 
-                                    <span class="bg-white text-slate-900 rounded px-2 py-1 border border-slate-200 shadow-sm">Deep Learning Model</span> &rarr; 
+                                    <span class="bg-slate-100 text-slate-900 rounded px-2 py-1 border border-slate-300 shadow-sm">Deep Learning Model</span> &rarr; 
                                     <span class="bg-slate-900 rounded px-2 py-1 border border-slate-700 shadow-sm">Drive</span>
                                 </div>
                                 <div class="text-xs rounded-lg bg-slate-800 text-slate-200 p-3 border border-slate-700 relative z-10">
@@ -542,60 +547,67 @@
                     <!-- Layer 4 -->
                     <div class="glass-panel rounded-xl p-8">
                         <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-                            <span class="w-8 h-8 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 text-sm">L4</span> 
+                            <span class="w-8 h-8 rounded bg-slate-200 border border-slate-300 flex items-center justify-center text-slate-600 text-sm">L4</span> 
                             Cloud & Simulation
                         </h3>
-                        <p class="text-sm text-slate-500 mb-6">The AI doesn't just learn on the road — it trains in the cloud.</p>
+                        <p class="text-sm text-slate-600 mb-6">The AI doesn't just learn on the road — it trains in the cloud.</p>
                         
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                            <div class="flex items-start rounded-xl gap-4 p-4 bg-white border border-slate-200 shadow-sm hover:border-slate-400 transition-colors">
+                            <div class="flex items-start rounded-xl gap-4 p-4 bg-slate-100 border border-slate-300 shadow-sm hover:border-slate-400 transition-colors">
                                 <div class="bg-slate-900 rounded-lg text-cubic-cyan w-10 h-10 flex items-center justify-center flex-shrink-0 text-lg shadow-md"><i class="fas fa-database"></i></div>
                                 <div>
                                     <h4 class="font-bold text-sm text-slate-900 mb-1">Real-World Data Pipeline</h4>
-                                    <p class="text-[11px] text-slate-500 leading-tight">Every mile driven feeds back into model training to improve the AI.</p>
+                                    <p class="text-[11px] text-slate-600 leading-tight">Every mile driven feeds back into model training to improve the AI.</p>
                                 </div>
                             </div>
-                            <div class="flex items-start rounded-xl gap-4 p-4 bg-white border border-slate-200 shadow-sm hover:border-slate-400 transition-colors">
+                            <div class="flex items-start rounded-xl gap-4 p-4 bg-slate-100 border border-slate-300 shadow-sm hover:border-slate-400 transition-colors">
                                 <div class="bg-slate-900 rounded-lg text-cubic-cyan w-10 h-10 flex items-center justify-center flex-shrink-0 text-lg shadow-md"><i class="fas fa-vr-cardboard"></i></div>
                                 <div>
                                     <h4 class="font-bold text-sm text-slate-900 mb-1">Simulation</h4>
-                                    <p class="text-[11px] text-slate-500 leading-tight">Rare/dangerous scenarios run millions of times in digital twins so the car has "seen" them before real life.</p>
+                                    <p class="text-[11px] text-slate-600 leading-tight">Rare/dangerous scenarios run millions of times in digital twins so the car has "seen" them before real life.</p>
                                 </div>
                             </div>
-                            <div class="flex items-start rounded-xl gap-4 p-4 bg-white border border-slate-200 shadow-sm hover:border-slate-400 transition-colors">
+                            <div class="flex items-start rounded-xl gap-4 p-4 bg-slate-100 border border-slate-300 shadow-sm hover:border-slate-400 transition-colors">
                                 <div class="bg-slate-900 rounded-lg text-cubic-cyan w-10 h-10 flex items-center justify-center flex-shrink-0 text-lg shadow-md"><i class="fas fa-cloud-download-alt"></i></div>
                                 <div>
                                     <h4 class="font-bold text-sm text-slate-900 mb-1">OTA Updates</h4>
-                                    <p class="text-[11px] text-slate-500 leading-tight">Software improvements pushed to the entire fleet remotely, overnight.</p>
+                                    <p class="text-[11px] text-slate-600 leading-tight">Software improvements pushed to the entire fleet remotely, overnight.</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Simulation Callout -->
-                        <div class="bg-slate-50 rounded-2xl p-6 md:p-8 text-slate-900 relative overflow-hidden flex flex-col md:flex-row items-center gap-8 border border-slate-200 shadow-sm">
+                        <div class="bg-slate-200 rounded-2xl p-6 md:p-8 text-slate-900 relative overflow-hidden flex flex-col md:flex-row items-center gap-8 border border-slate-300 shadow-sm">
                             <div class="flex-1 relative z-10">
                                 <h4 class="text-xl font-bold mb-3 flex items-center gap-2 text-slate-900">
                                     <div class="w-8 h-8 bg-slate-900 text-cubic-cyan rounded flex items-center justify-center shadow-md"><i class="fas fa-cube"></i></div> Why is Simulation Vital?
                                 </h4>
-                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                <p class="text-sm text-slate-700 leading-relaxed mb-4">
                                     Physical testing is slow and dangerous. Simulation allows companies to create "Digital Twins" of the world to test edge cases millions of times a second. This is how models become <strong class="text-slate-900">efficient and generalizable</strong>—they "experience" rare accidents in a virtual world so they can avoid them in the real one.
                                 </p>
                                 <div class="flex flex-wrap gap-2">
-                                    <span class="bg-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 border border-slate-200 rounded shadow-sm text-slate-700">NVIDIA Omniverse (DRIVE Sim)</span>
-                                    <span class="bg-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 border border-slate-200 rounded shadow-sm text-slate-700">Applied Intuition</span>
-                                    <span class="bg-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 border border-slate-200 rounded shadow-sm text-slate-700">CARLA (Open Source)</span>
+                                    <span class="bg-slate-100 text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 border border-slate-300 rounded shadow-sm text-slate-800">NVIDIA Omniverse (DRIVE Sim)</span>
+                                    <span class="bg-slate-100 text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 border border-slate-300 rounded shadow-sm text-slate-800">Applied Intuition</span>
+                                    <span class="bg-slate-100 text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 border border-slate-300 rounded shadow-sm text-slate-800">CARLA (Open Source)</span>
                                 </div>
                             </div>
                             
                             <div class="w-full md:w-1/3 relative z-10 flex flex-col items-center">
-                                <div class="w-32 h-32 rounded-full border-4 border-slate-200 flex items-center justify-center relative bg-white shadow-sm">
+                                <div class="w-32 h-32 rounded-full border-4 border-slate-300 flex items-center justify-center relative bg-slate-100 shadow-sm">
                                     <div class="absolute inset-0 border-4 border-slate-900 rounded-full border-t-transparent animate-spin"></div>
-                                    <i class="fas fa-car-side text-4xl text-slate-400"></i>
+                                    <i class="fas fa-car-side text-4xl text-slate-500"></i>
                                 </div>
-                                <p class="text-center text-[10px] uppercase font-bold tracking-widest text-slate-500 mt-4">Rendering 10k+ <br>Scenarios / Sec</p>
+                                <p class="text-center text-[10px] uppercase font-bold tracking-widest text-slate-600 mt-4">Rendering 10k+ <br>Scenarios / Sec</p>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('foundation-models')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: Foundation Models <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -607,71 +619,78 @@
                 </div>
                 
                 <div class="glass-panel rounded-xl p-8 md:p-10 mb-10 relative overflow-hidden">
-                    <h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-4 relative z-10">The Brain of the Operation</h3>
-                    <p class="text-slate-600 mb-8 leading-relaxed text-lg relative z-10">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-300 pb-4 relative z-10">The Brain of the Operation</h3>
+                    <p class="text-slate-700 mb-8 leading-relaxed text-lg relative z-10">
                         A <strong class="text-slate-900">Foundation Model</strong> in autonomous driving is like the central intelligence of the vehicle. Just as ChatGPT read the entire internet to learn how to speak, an AV foundation model watches millions of hours of driving footage to learn how to move. Instead of relying on rigid, hand-coded rules, it <em>reasons</em> about the scene—understanding that a ball rolling into the street might soon be followed by a running child.
                     </p>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 relative z-10">
-                        <div class="bg-white p-6 border border-slate-200 rounded-xl hover:border-slate-400 transition-colors shadow-sm group">
+                        <div class="bg-slate-100 p-6 border border-slate-300 rounded-xl hover:border-slate-400 transition-colors shadow-sm group">
                             <div class="w-12 h-12 bg-slate-900 rounded-lg text-cubic-cyan flex items-center justify-center text-xl mb-4 shadow-md"><i class="fas fa-globe"></i></div>
                             <h4 class="font-bold text-slate-900 mb-2 text-lg">World Models</h4>
-                            <p class="text-sm text-slate-600 leading-relaxed">These act as a digital imagination. They simulate physics and predict what will happen next in a dynamic scene, allowing the AI to "practice" and evaluate different driving choices without needing to experience them in the real world.</p>
+                            <p class="text-sm text-slate-700 leading-relaxed">These act as a digital imagination. They simulate physics and predict what will happen next in a dynamic scene, allowing the AI to "practice" and evaluate different driving choices without needing to experience them in the real world.</p>
                         </div>
-                        <div class="bg-white p-6 border border-slate-200 rounded-xl hover:border-slate-400 transition-colors shadow-sm group">
+                        <div class="bg-slate-100 p-6 border border-slate-300 rounded-xl hover:border-slate-400 transition-colors shadow-sm group">
                             <div class="w-12 h-12 bg-slate-900 rounded-lg text-cubic-cyan flex items-center justify-center text-xl mb-4 shadow-md"><i class="fas fa-comment-dots"></i></div>
                             <h4 class="font-bold text-slate-900 mb-2 text-lg">Vision-Language-Action (VLA)</h4>
-                            <p class="text-sm text-slate-600 leading-relaxed">These models bridge the gap between sight, text reasoning, and physical movement. They allow the car to "think" in logical steps, translating visual cues directly into safe driving commands while explaining <em>why</em> they took that action.</p>
+                            <p class="text-sm text-slate-700 leading-relaxed">These models bridge the gap between sight, text reasoning, and physical movement. They allow the car to "think" in logical steps, translating visual cues directly into safe driving commands while explaining <em>why</em> they took that action.</p>
                         </div>
                     </div>
 
-                    <h4 class="font-bold text-slate-900 mb-6 text-xl relative z-10 border-b border-slate-100 pb-2">Who is Building the Brains?</h4>
+                    <h4 class="font-bold text-slate-900 mb-6 text-xl relative z-10 border-b border-slate-300 pb-2">Who is Building the Brains?</h4>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
                         <!-- NVIDIA -->
-                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors flex flex-col shadow-sm">
+                        <div class="bg-slate-200 p-6 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors flex flex-col shadow-sm">
                             <div class="mb-4">
                                 <span class="bg-slate-900 text-white rounded text-[10px] font-bold px-2 py-1 uppercase tracking-widest">NVIDIA</span>
                                 <h5 class="font-bold text-xl mt-2 text-slate-900">Project Alpamayo</h5>
                             </div>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-6 flex-1">
+                            <p class="text-xs text-slate-700 leading-relaxed mb-6 flex-1">
                                 NVIDIA is aggressively moving to commoditize the intelligence layer of the robotaxi market. With <strong>Project Alpamayo</strong>, they provide an open, world-class foundation model. By clubbing this open model together with their Cosmos simulator and massive driving datasets, NVIDIA drastically lowers the barrier to entry for any automaker. 
                             </p>
-                            <div class="mt-auto pt-4 border-t border-slate-200">
-                                <span class="text-[10px] text-slate-500 uppercase block mb-1 font-bold">Active Adopter</span>
+                            <div class="mt-auto pt-4 border-t border-slate-300">
+                                <span class="text-[10px] text-slate-600 uppercase block mb-1 font-bold">Active Adopter</span>
                                 <span class="text-sm font-bold text-slate-900">Mercedes-Benz</span>
                             </div>
                         </div>
                         
                         <!-- Google -->
-                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors flex flex-col shadow-sm">
+                        <div class="bg-slate-200 p-6 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors flex flex-col shadow-sm">
                             <div class="mb-4">
                                 <span class="bg-slate-900 text-white rounded text-[10px] font-bold px-2 py-1 uppercase tracking-widest">Google / Waymo</span>
                                 <h5 class="font-bold text-xl mt-2 text-slate-900">EMMA</h5>
                             </div>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-6 flex-1">
+                            <p class="text-xs text-slate-700 leading-relaxed mb-6 flex-1">
                                 Standing for <em>End-to-End Multimodal Model for Autonomous Driving</em>, <strong>EMMA</strong> is built directly upon Google's powerful Gemini architecture. Google and Waymo use this model to process incredibly complex raw sensor data and reason through dense, intricate urban environments.
                             </p>
-                            <div class="mt-auto pt-4 border-t border-slate-200">
-                                <span class="text-[10px] text-slate-500 uppercase block mb-1 font-bold">Foundational DNA</span>
+                            <div class="mt-auto pt-4 border-t border-slate-300">
+                                <span class="text-[10px] text-slate-600 uppercase block mb-1 font-bold">Foundational DNA</span>
                                 <span class="text-sm font-bold text-slate-900">Gemini Multimodal</span>
                             </div>
                         </div>
 
                         <!-- Wayve -->
-                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 hover:border-slate-400 transition-colors flex flex-col shadow-sm">
+                        <div class="bg-slate-200 p-6 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors flex flex-col shadow-sm">
                             <div class="mb-4">
                                 <span class="bg-slate-900 text-white rounded text-[10px] font-bold px-2 py-1 uppercase tracking-widest">Wayve</span>
                                 <h5 class="font-bold text-xl mt-2 text-slate-900">GAIA-1 & LINGO</h5>
                             </div>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-6 flex-1">
+                            <p class="text-xs text-slate-700 leading-relaxed mb-6 flex-1">
                                 A pioneer in End-to-End AI, Wayve develops proprietary generative world models (GAIA-1) and VLA models (LINGO-2) designed to be hardware-agnostic, giving any OEM vehicle the ability to reason its way through unmapped cities.
                             </p>
-                            <div class="mt-auto pt-4 border-t border-slate-200">
-                                <span class="text-[10px] text-slate-500 uppercase block mb-1 font-bold">Core Focus</span>
+                            <div class="mt-auto pt-4 border-t border-slate-300">
+                                <span class="text-[10px] text-slate-600 uppercase block mb-1 font-bold">Core Focus</span>
                                 <span class="text-sm font-bold text-slate-900">Hardware-Agnostic Reasoning</span>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('major-players')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: Major Players <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -698,26 +717,33 @@
 
                         document.write(players.map(p => `
                             <div class="glass-panel rounded-xl flex flex-col overflow-hidden hover:border-slate-400 transition-colors shadow-sm">
-                                <div class="bg-slate-50 p-6 border-b border-slate-200 flex justify-between items-center relative overflow-hidden">
+                                <div class="bg-slate-200 p-6 border-b border-slate-300 flex justify-between items-center relative overflow-hidden">
                                     <h3 class="text-2xl font-black text-slate-900 relative z-10">${p.name}</h3>
-                                    <span class="text-xs bg-white text-slate-700 border border-slate-200 px-2 py-1 font-bold uppercase tracking-widest relative z-10 rounded shadow-sm">L4 LEADER</span>
+                                    <span class="text-xs bg-slate-100 text-slate-800 border border-slate-300 px-2 py-1 font-bold uppercase tracking-widest relative z-10 rounded shadow-sm">L4 LEADER</span>
                                 </div>
-                                <div class="p-6 flex-1 flex flex-col gap-4 text-sm text-slate-600 bg-white">
-                                    <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">Who</span><p class="text-slate-900 font-semibold">${p.who}</p></div>
-                                    <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">The Ambition</span><p>${p.ambition}</p></div>
-                                    <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">The Product</span><p class="text-slate-800">${p.product}</p></div>
+                                <div class="p-6 flex-1 flex flex-col gap-4 text-sm text-slate-700 bg-slate-100">
+                                    <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">Who</span><p class="text-slate-900 font-semibold">${p.who}</p></div>
+                                    <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">The Ambition</span><p>${p.ambition}</p></div>
+                                    <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">The Product</span><p class="text-slate-900">${p.product}</p></div>
                                     <div class="grid grid-cols-2 gap-2">
-                                        <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">Business Model</span><p class="text-[11px] leading-snug text-slate-700">${p.business}</p></div>
-                                        <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">Partners</span><p class="text-[11px] leading-snug text-slate-700">${p.partners}</p></div>
+                                        <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">Business Model</span><p class="text-[11px] leading-snug text-slate-800">${p.business}</p></div>
+                                        <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">Partners</span><p class="text-[11px] leading-snug text-slate-800">${p.partners}</p></div>
                                     </div>
-                                    <div class="mt-auto pt-4 border-t border-slate-100 space-y-3">
-                                        <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">Technology Stack</span><p class="text-[11px] bg-slate-50 rounded border border-slate-100 p-2 leading-relaxed text-slate-700">${p.tech}</p></div>
-                                        <div><span class="text-[9px] font-bold text-slate-400 uppercase block mb-0.5 tracking-widest">Market Presence</span><p class="text-xs font-bold text-slate-900">${p.reach}</p></div>
+                                    <div class="mt-auto pt-4 border-t border-slate-300 space-y-3">
+                                        <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">Technology Stack</span><p class="text-[11px] bg-slate-200 rounded border border-slate-300 p-2 leading-relaxed text-slate-800">${p.tech}</p></div>
+                                        <div><span class="text-[9px] font-bold text-slate-500 uppercase block mb-0.5 tracking-widest">Market Presence</span><p class="text-xs font-bold text-slate-900">${p.reach}</p></div>
                                     </div>
                                 </div>
                             </div>
                         `).join(''));
                     </script>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('supplier-ecosystem')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: Supplier Ecosystem <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -731,87 +757,87 @@
                 </div>
 
                 <div class="glass-panel rounded-xl p-8 mb-10 relative overflow-hidden">
-                    <p class="text-slate-600 mb-8 leading-relaxed text-lg relative z-10">The major players don't build everything themselves. Behind the scenes is a massive, multi-billion dollar ecosystem of hardware and software providers forming the backbone of the L4 industry.</p>
+                    <p class="text-slate-700 mb-8 leading-relaxed text-lg relative z-10">The major players don't build everything themselves. Behind the scenes is a massive, multi-billion dollar ecosystem of hardware and software providers forming the backbone of the L4 industry.</p>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10 mb-8">
                         <!-- Compute Chips -->
-                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:border-slate-300 transition-colors">
-                            <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-3">
+                        <div class="bg-slate-100 p-6 rounded-xl border border-slate-300 shadow-sm hover:border-slate-400 transition-colors">
+                            <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-3">
                                 <div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center text-cubic-cyan shadow-sm"><i class="fas fa-server"></i></div>
                                 <h3 class="font-bold text-lg text-slate-900">Compute (AI Chips / SoCs)</h3>
                             </div>
                             <div class="space-y-4">
-                                <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+                                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">NVIDIA</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">DRIVE Orin, Thor</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">DRIVE Orin, Thor</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[150px]">Wayve, WeRide, Pony.ai, Aurora, Volvo, Toyota</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[150px]">Wayve, WeRide, Pony.ai, Aurora, Volvo, Toyota</div>
                                 </div>
-                                <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+                                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">Mobileye</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">EyeQ6</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">EyeQ6</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[150px]">MOIA/VW, BMW, Ford, Nissan, Zeekr</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[150px]">MOIA/VW, BMW, Ford, Nissan, Zeekr</div>
                                 </div>
-                                <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+                                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">Qualcomm</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Snapdragon Ride</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">Snapdragon Ride</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[150px]">Wayve (new), General OEM ADAS</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[150px]">Wayve (new), General OEM ADAS</div>
                                 </div>
                                 <div class="flex justify-between items-start">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">Horizon / Black Sesame 🇨🇳</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Journey 5/6, A1000</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">Journey 5/6, A1000</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[150px]">Chinese OEMs (~40-50% China market share)</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[150px]">Chinese OEMs (~40-50% China market share)</div>
                                 </div>
                             </div>
-                            <div class="mt-6 p-3 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[10px] uppercase font-bold tracking-widest text-center shadow-sm">
+                            <div class="mt-6 p-3 rounded bg-slate-200 border border-slate-300 text-slate-800 text-[10px] uppercase font-bold tracking-widest text-center shadow-sm">
                                 📊 Market estimated at $15B in 2025, growing ~25% annually.
                             </div>
                         </div>
 
                         <!-- LiDAR -->
-                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:border-slate-300 transition-colors">
-                            <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-3">
+                        <div class="bg-slate-100 p-6 rounded-xl border border-slate-300 shadow-sm hover:border-slate-400 transition-colors">
+                            <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-3">
                                 <div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center text-cubic-cyan shadow-sm"><i class="fas fa-satellite-dish"></i></div>
                                 <h3 class="font-bold text-lg text-slate-900">LiDAR Sensors</h3>
                             </div>
                             <div class="space-y-4">
-                                <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+                                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">Hesai 🇨🇳</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">61% Global L4 Share</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">61% Global L4 Share</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[130px]">WeRide, Pony.ai, Momenta, Zoox, Aurora</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[130px]">WeRide, Pony.ai, Momenta, Zoox, Aurora</div>
                                 </div>
-                                <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+                                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">Innoviz 🇮🇱</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Solid-state integration</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">Solid-state integration</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[130px]">BMW, Mobileye, VW/CARIAD</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[130px]">BMW, Mobileye, VW/CARIAD</div>
                                 </div>
-                                <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+                                <div class="flex justify-between items-start border-b border-slate-200 pb-3">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">Luminar 🇺🇸</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Long-range, high-channel</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">Long-range, high-channel</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[130px]">Volvo, Mercedes</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[130px]">Volvo, Mercedes</div>
                                 </div>
                                 <div class="flex justify-between items-start">
                                     <div>
                                         <span class="font-bold text-slate-900 block text-sm">RoboSense 🇨🇳 / Valeo 🇫🇷</span>
-                                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">NVIDIA Ready / SCALA</span>
+                                        <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">NVIDIA Ready / SCALA</span>
                                     </div>
-                                    <div class="text-right text-xs text-slate-600 max-w-[130px]">Chinese & European OEMs</div>
+                                    <div class="text-right text-xs text-slate-700 max-w-[130px]">Chinese & European OEMs</div>
                                 </div>
                             </div>
-                            <div class="mt-6 p-3 rounded bg-red-50 border border-red-100 text-red-700 text-[10px] uppercase font-bold tracking-widest text-center shadow-sm">
+                            <div class="mt-6 p-3 rounded bg-red-50 border border-red-200 text-red-800 text-[10px] uppercase font-bold tracking-widest text-center shadow-sm">
                                 <i class="fas fa-exclamation-triangle mr-1"></i> Supply chain risk: Hesai dominance.
                             </div>
                         </div>
@@ -819,8 +845,8 @@
 
                     <!-- AI Brain Providers -->
                     <div class="bg-slate-900 rounded-xl p-6 border border-slate-800 shadow-xl relative overflow-hidden mb-8">
-                        <div class="cubic-shape w-16 h-[200%] -top-1/2 -right-8 opacity-20"></div>
-                        <h3 class="font-bold text-white mb-4 flex items-center gap-2 relative z-10"><div class="w-8 h-8 rounded bg-white flex items-center justify-center text-slate-900"><i class="fas fa-microchip"></i></div> AI Brain Providers (Software Licensing)</h3>
+                        <div class="cubic-shape w-16 h-[200%] -top-1/2 -right-8 opacity-30"></div>
+                        <h3 class="font-bold text-white mb-4 flex items-center gap-2 relative z-10"><div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center text-slate-900"><i class="fas fa-microchip"></i></div> AI Brain Providers (Software Licensing)</h3>
                         <p class="text-sm text-slate-300 mb-4 relative z-10">A new category of supplier: Companies that don't build cars, but build the <strong>AI Model</strong> that drives them, licensing it to OEMs.</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
                             <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
@@ -835,25 +861,32 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm border-t-4 border-t-slate-900">
+                        <div class="bg-slate-100 rounded-xl p-6 border border-slate-300 shadow-sm border-t-4 border-t-slate-900">
                             <div class="text-slate-900 text-lg mb-2"><i class="fas fa-map-location-dot"></i></div>
                             <h4 class="font-bold text-slate-900 mb-2">HD Maps</h4>
-                            <p class="text-[11px] text-slate-600 mb-3">Provide centimetre-level maps for map-dependent AV systems.</p>
-                            <div class="text-[10px] font-bold text-slate-800 uppercase tracking-widest bg-slate-50 p-1.5 rounded inline-block border border-slate-200">HERE, TomTom</div>
+                            <p class="text-[11px] text-slate-700 mb-3">Provide centimetre-level maps for map-dependent AV systems.</p>
+                            <div class="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-slate-200 p-1.5 rounded inline-block border border-slate-300">HERE, TomTom</div>
                         </div>
-                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm border-t-4 border-t-slate-900">
+                        <div class="bg-slate-100 rounded-xl p-6 border border-slate-300 shadow-sm border-t-4 border-t-slate-900">
                             <div class="text-slate-900 text-lg mb-2"><i class="fas fa-industry"></i></div>
                             <h4 class="font-bold text-slate-900 mb-2">Tier-1 Integrators</h4>
-                            <p class="text-[11px] text-slate-600 mb-3">Integrate sensor suites at production scale.</p>
-                            <div class="text-[10px] font-bold text-slate-800 uppercase tracking-widest bg-slate-50 p-1.5 rounded inline-block border border-slate-200">Bosch, Continental, ZF, Magna</div>
+                            <p class="text-[11px] text-slate-700 mb-3">Integrate sensor suites at production scale.</p>
+                            <div class="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-slate-200 p-1.5 rounded inline-block border border-slate-300">Bosch, Continental, ZF, Magna</div>
                         </div>
-                        <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm border-t-4 border-t-slate-900">
+                        <div class="bg-slate-100 rounded-xl p-6 border border-slate-300 shadow-sm border-t-4 border-t-slate-900">
                             <div class="text-slate-900 text-lg mb-2"><i class="fas fa-cloud"></i></div>
                             <h4 class="font-bold text-slate-900 mb-2">Cloud Infra</h4>
-                            <p class="text-[11px] text-slate-600 mb-3">The backbone for simulation and training models.</p>
-                            <div class="text-[10px] font-bold text-slate-800 uppercase tracking-widest bg-slate-50 p-1.5 rounded inline-block border border-slate-200">Azure, Tencent, NVIDIA Cosmos</div>
+                            <p class="text-[11px] text-slate-700 mb-3">The backbone for simulation and training models.</p>
+                            <div class="text-[10px] font-bold text-slate-900 uppercase tracking-widest bg-slate-200 p-1.5 rounded inline-block border border-slate-300">Azure, Tencent, NVIDIA Cosmos</div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('business-models')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: Business Models <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -865,34 +898,34 @@
                 </div>
                 
                 <div class="glass-panel rounded-xl p-8 mb-10">
-                    <h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-4">How the Industry Makes Money</h3>
-                    <p class="text-slate-600 mb-8 leading-relaxed text-lg">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-300 pb-4">How the Industry Makes Money</h3>
+                    <p class="text-slate-700 mb-8 leading-relaxed text-lg">
                         Launching commercial operations requires more than just good tech; it demands a scalable business model. The market has fractured into three distinct approaches to deployment and commercialization.
                     </p>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                        <div class="bg-white rounded-xl p-6 border border-slate-200 hover:border-slate-400 transition-colors shadow-sm">
+                        <div class="bg-slate-100 rounded-xl p-6 border border-slate-300 hover:border-slate-400 transition-colors shadow-sm">
                             <div class="w-10 h-10 rounded-lg bg-slate-900 text-cubic-cyan border border-slate-800 flex items-center justify-center text-lg mb-4 shadow-sm"><i class="fas fa-building"></i></div>
                             <h4 class="font-bold text-slate-900 text-lg mb-2">1. The B2C Fleet Operator</h4>
-                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Vertical Integration</p>
-                            <p class="text-sm text-slate-600 mb-4">The company owns the entire stack: the software, the hardware, the physical fleet, and the consumer app. They operate the taxi service directly to the public.</p>
-                            <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
-                                <span class="text-xs text-slate-500 uppercase font-bold tracking-widest">Examples:</span>
+                            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-3">Vertical Integration</p>
+                            <p class="text-sm text-slate-700 mb-4">The company owns the entire stack: the software, the hardware, the physical fleet, and the consumer app. They operate the taxi service directly to the public.</p>
+                            <div class="pt-4 border-t border-slate-300 flex justify-between items-center">
+                                <span class="text-xs text-slate-600 uppercase font-bold tracking-widest">Examples:</span>
                                 <span class="text-sm font-bold text-slate-900">Waymo, Cruise</span>
                             </div>
-                            <div class="mt-3 text-[10px] rounded font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-1.5 text-center uppercase tracking-widest">High Capital Cost, High Control</div>
+                            <div class="mt-3 text-[10px] rounded font-bold text-slate-800 bg-slate-200 border border-slate-300 px-2 py-1.5 text-center uppercase tracking-widest">High Capital Cost, High Control</div>
                         </div>
                         
-                        <div class="bg-white rounded-xl p-6 border border-slate-200 hover:border-slate-400 transition-colors shadow-sm">
+                        <div class="bg-slate-100 rounded-xl p-6 border border-slate-300 hover:border-slate-400 transition-colors shadow-sm">
                             <div class="w-10 h-10 rounded-lg bg-slate-900 text-cubic-cyan border border-slate-800 flex items-center justify-center text-lg mb-4 shadow-sm"><i class="fas fa-microchip"></i></div>
                             <h4 class="font-bold text-slate-900 text-lg mb-2">2. The B2B Tech Provider</h4>
-                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Software Licensing</p>
-                            <p class="text-sm text-slate-600 mb-4">The company does not own vehicles or an app. They focus purely on developing the "AI Brain" software and license it to traditional car manufacturers (OEMs).</p>
-                            <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
-                                <span class="text-xs text-slate-500 uppercase font-bold tracking-widest">Examples:</span>
+                            <p class="text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-3">Software Licensing</p>
+                            <p class="text-sm text-slate-700 mb-4">The company does not own vehicles or an app. They focus purely on developing the "AI Brain" software and license it to traditional car manufacturers (OEMs).</p>
+                            <div class="pt-4 border-t border-slate-300 flex justify-between items-center">
+                                <span class="text-xs text-slate-600 uppercase font-bold tracking-widest">Examples:</span>
                                 <span class="text-sm font-bold text-slate-900">Wayve, Mobileye</span>
                             </div>
-                            <div class="mt-3 text-[10px] rounded font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-1.5 text-center uppercase tracking-widest">Asset-Light, Software Margins</div>
+                            <div class="mt-3 text-[10px] rounded font-bold text-slate-800 bg-slate-200 border border-slate-300 px-2 py-1.5 text-center uppercase tracking-widest">Asset-Light, Software Margins</div>
                         </div>
                     </div>
 
@@ -904,7 +937,7 @@
                         
                         <div class="relative z-10">
                             <div class="flex items-center gap-3 mb-2">
-                                <span class="px-3 py-1 rounded bg-white text-slate-900 text-[10px] font-bold uppercase tracking-widest shadow-sm">The Deployment Layer</span>
+                                <span class="px-3 py-1 rounded bg-slate-100 text-slate-900 text-[10px] font-bold uppercase tracking-widest shadow-sm">The Deployment Layer</span>
                             </div>
                             <h3 class="text-3xl md:text-4xl font-black text-white mb-6">3. The Ride-Hailing Network</h3>
                             <p class="text-slate-300 text-base md:text-lg mb-8 leading-relaxed max-w-3xl">
@@ -942,20 +975,27 @@
                                 <div class="bg-slate-800 rounded-xl p-5 border border-slate-700 hover:border-slate-600 transition-colors">
                                     <div class="flex justify-between items-start mb-3">
                                         <h5 class="font-bold text-white text-lg">Lyft's Open Ecosystem</h5>
-                                        <span class="text-[10px] rounded bg-white text-slate-900 px-2 py-1 font-bold uppercase tracking-widest shadow-sm">USA</span>
+                                        <span class="text-[10px] rounded bg-slate-100 text-slate-900 px-2 py-1 font-bold uppercase tracking-widest shadow-sm">USA</span>
                                     </div>
                                     <p class="text-xs text-slate-400 leading-relaxed">Positioning itself as the open alternative in the US. Partnering with Mobileye and May Mobility to integrate diverse AV platforms into their network to counter Waymo/Uber dominance.</p>
                                 </div>
                                 <div class="bg-slate-800 rounded-xl p-5 border border-slate-700 hover:border-slate-600 transition-colors">
                                     <div class="flex justify-between items-start mb-3">
                                         <h5 class="font-bold text-white text-lg">Grab's Asian Dominance</h5>
-                                        <span class="text-[10px] rounded bg-white text-slate-900 px-2 py-1 font-bold uppercase tracking-widest shadow-sm">SE ASIA</span>
+                                        <span class="text-[10px] rounded bg-slate-100 text-slate-900 px-2 py-1 font-bold uppercase tracking-widest shadow-sm">SE ASIA</span>
                                     </div>
                                     <p class="text-xs text-slate-400 leading-relaxed">Following the Uber playbook in Southeast Asia. Partnering with WeRide to launch robotaxi operations in Singapore, utilizing Grab's dense mapping and user base.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('connectivity')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Next: Connectivity Needs <i class="fas fa-arrow-right text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
@@ -970,27 +1010,27 @@
                     <div class="absolute -right-10 -bottom-10 opacity-[0.03] text-[200px] pointer-events-none text-slate-900"><i class="fas fa-wifi"></i></div>
                     
                     <p class="text-slate-700 font-medium text-lg leading-relaxed mb-8 relative z-10">
-                        Unlike regular connected vehicles, Robotaxis operate as real-time distributed robotic systems. Connectivity is no longer a supporting feature; it is a <strong class="text-slate-900 rounded bg-slate-100 border border-slate-200 px-2 py-1 uppercase tracking-widest text-xs shadow-sm">safety-critical control layer</strong>.
+                        Unlike regular connected vehicles, Robotaxis operate as real-time distributed robotic systems. Connectivity is no longer a supporting feature; it is a <strong class="text-slate-900 rounded bg-slate-200 border border-slate-300 px-2 py-1 uppercase tracking-widest text-xs shadow-sm">safety-critical control layer</strong>.
                     </p>
 
                     <!-- Key Connectivity Metrics -->
                     <h3 class="text-xl font-bold text-slate-900 mb-6 relative z-10">Key Connectivity Requirements</h3>
                     <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10 relative z-10">
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 text-center flex flex-col justify-center shadow-sm">
-                            <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">~10<span class="text-base text-slate-500">GB</span></div>
-                            <div class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Data/Min (Active)</div>
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 text-center flex flex-col justify-center shadow-sm">
+                            <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">~10<span class="text-base text-slate-600">GB</span></div>
+                            <div class="text-[9px] text-slate-600 uppercase font-bold tracking-widest">Data/Min (Active)</div>
                         </div>
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 text-center flex flex-col justify-center shadow-sm">
-                            <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">&le;100<span class="text-base text-slate-500">ms</span></div>
-                            <div class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Uplink Latency</div>
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 text-center flex flex-col justify-center shadow-sm">
+                            <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">&le;100<span class="text-base text-slate-600">ms</span></div>
+                            <div class="text-[9px] text-slate-600 uppercase font-bold tracking-widest">Uplink Latency</div>
                         </div>
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 text-center flex flex-col justify-center shadow-sm">
-                            <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">&le;20<span class="text-base text-slate-500">ms</span></div>
-                            <div class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Downlink (Control)</div>
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 text-center flex flex-col justify-center shadow-sm">
+                            <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">&le;20<span class="text-base text-slate-600">ms</span></div>
+                            <div class="text-[9px] text-slate-600 uppercase font-bold tracking-widest">Downlink (Control)</div>
                         </div>
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 text-center flex flex-col justify-center shadow-sm">
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 text-center flex flex-col justify-center shadow-sm">
                             <div class="text-2xl lg:text-3xl font-black text-slate-900 mb-1">10-50</div>
-                            <div class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Mbps Video B/W</div>
+                            <div class="text-[9px] text-slate-600 uppercase font-bold tracking-widest">Mbps Video B/W</div>
                         </div>
                         <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 shadow-md text-center flex flex-col justify-center col-span-2 md:col-span-1">
                             <div class="text-2xl lg:text-3xl font-black text-cubic-cyan mb-1">99.99%</div>
@@ -999,59 +1039,66 @@
                     </div>
 
                     <h3 class="text-xl font-bold text-slate-900 mb-6 relative z-10">Regular Vehicles vs. Robotaxis</h3>
-                    <div class="overflow-x-auto rounded-xl border border-slate-200 relative z-10 mb-10 shadow-sm">
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 relative z-10 mb-10 shadow-sm">
                         <table class="w-full text-sm text-left">
-                            <thead class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                            <thead class="bg-slate-200 text-slate-800 text-xs uppercase tracking-wider border-b border-slate-300">
                                 <tr>
                                     <th class="px-6 py-4 font-bold w-1/4">Use Case</th>
                                     <th class="px-6 py-4 font-bold w-1/4">🚗 Regular Connected</th>
                                     <th class="px-6 py-4 font-bold w-1/4">🤖 Robotaxis (L4)</th>
-                                    <th class="px-6 py-4 font-bold w-1/4 text-slate-900 bg-slate-200/50">Connectivity Implications</th>
+                                    <th class="px-6 py-4 font-bold w-1/4 text-slate-900 bg-slate-300/50">Connectivity Implications</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 bg-white text-slate-600">
-                                <tr class="hover:bg-slate-50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Telemetry & Monitoring</td><td class="px-6 py-4 text-xs">Periodic basic diagnostics.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Continuous live streaming of health & sensors.</td><td class="px-6 py-4 text-slate-700 text-xs bg-slate-50">Always-on, high reliability.</td></tr>
-                                <tr class="hover:bg-slate-50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Video Streaming</td><td class="px-6 py-4 text-xs">Infotainment, dashcam. Not safety-critical.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Multi-camera live streaming for remote ops.</td><td class="px-6 py-4 text-slate-700 text-xs bg-slate-50">High uplink (10-50 Mbps), low latency.</td></tr>
-                                <tr class="hover:bg-slate-50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Remote Assistance</td><td class="px-6 py-4 text-xs">N/A. Driver responsible.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Operators assist in edge cases, remote driving.</td><td class="px-6 py-4 text-slate-700 text-xs bg-slate-50">Ultra-low latency, zero packet loss.</td></tr>
-                                <tr class="bg-slate-50 border-l-2 border-slate-900 hover:bg-slate-100 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Network Access Strategy</td><td class="px-6 py-4 text-xs">Single cellular connection via one provider.</td><td class="px-6 py-4 text-slate-900 text-xs font-bold">Requires multiple local network access for multiple TCUs.</td><td class="px-6 py-4 text-slate-900 text-xs font-bold bg-slate-100">Hardware-level redundancy, seamless network failover.</td></tr>
-                                <tr class="hover:bg-slate-50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">TCU Architecture</td><td class="px-6 py-4 text-xs">Single TCU/SIM.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Multiple TCUs/modems for redundancy.</td><td class="px-6 py-4 text-slate-700 text-xs bg-slate-50">Hardware-level redundancy, failover.</td></tr>
-                                <tr class="hover:bg-slate-50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Business Impact of Failure</td><td class="px-6 py-4 text-xs">Degraded UX (buffering).</td><td class="px-6 py-4 text-red-600 text-xs font-bold">Safety risks, operational downtime.</td><td class="px-6 py-4 text-slate-700 text-xs bg-slate-50">Guaranteed SLAs, fail-safe mechanisms.</td></tr>
+                            <tbody class="divide-y divide-slate-200 bg-slate-100 text-slate-700">
+                                <tr class="hover:bg-slate-200/50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Telemetry & Monitoring</td><td class="px-6 py-4 text-xs">Periodic basic diagnostics.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Continuous live streaming of health & sensors.</td><td class="px-6 py-4 text-slate-800 text-xs bg-slate-200/30">Always-on, high reliability.</td></tr>
+                                <tr class="hover:bg-slate-200/50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Video Streaming</td><td class="px-6 py-4 text-xs">Infotainment, dashcam. Not safety-critical.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Multi-camera live streaming for remote ops.</td><td class="px-6 py-4 text-slate-800 text-xs bg-slate-200/30">High uplink (10-50 Mbps), low latency.</td></tr>
+                                <tr class="hover:bg-slate-200/50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Remote Assistance</td><td class="px-6 py-4 text-xs">N/A. Driver responsible.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Operators assist in edge cases, remote driving.</td><td class="px-6 py-4 text-slate-800 text-xs bg-slate-200/30">Ultra-low latency, zero packet loss.</td></tr>
+                                <tr class="bg-slate-200/50 border-l-2 border-slate-900 hover:bg-slate-300/50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Network Access Strategy</td><td class="px-6 py-4 text-xs">Single cellular connection via one provider.</td><td class="px-6 py-4 text-slate-900 text-xs font-bold">Requires multiple local network access for multiple TCUs.</td><td class="px-6 py-4 text-slate-900 text-xs font-bold bg-slate-300/50">Hardware-level redundancy, seamless network failover.</td></tr>
+                                <tr class="hover:bg-slate-200/50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">TCU Architecture</td><td class="px-6 py-4 text-xs">Single TCU/SIM.</td><td class="px-6 py-4 text-slate-900 text-xs font-medium">Multiple TCUs/modems for redundancy.</td><td class="px-6 py-4 text-slate-800 text-xs bg-slate-200/30">Hardware-level redundancy, failover.</td></tr>
+                                <tr class="hover:bg-slate-200/50 transition-colors"><td class="px-6 py-4 font-bold text-slate-900">Business Impact of Failure</td><td class="px-6 py-4 text-xs">Degraded UX (buffering).</td><td class="px-6 py-4 text-red-600 text-xs font-bold">Safety risks, operational downtime.</td><td class="px-6 py-4 text-slate-800 text-xs bg-slate-200/30">Guaranteed SLAs, fail-safe mechanisms.</td></tr>
                             </tbody>
                         </table>
                     </div>
 
                     <h3 class="text-xl font-bold text-slate-900 mb-4 relative z-10">Key 5G Capabilities for AVs</h3>
-                    <p class="text-sm text-slate-600 mb-6 relative z-10">4G networks can barely support basic monitoring. Full teleoperation strictly requires 5G.</p>
+                    <p class="text-sm text-slate-700 mb-6 relative z-10">4G networks can barely support basic monitoring. Full teleoperation strictly requires 5G.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-slate-300 transition-colors">
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 shadow-sm flex items-start gap-4 hover:border-slate-400 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center text-cubic-cyan shadow-sm flex-shrink-0"><i class="fas fa-bolt"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1 text-sm">URLLC</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-900">Ultra-Reliable Low-Latency Comms:</strong> Designed for safety-critical apps. Sub-10ms latency makes real-time teleop viable.</p>
+                                <p class="text-xs text-slate-700 leading-relaxed"><strong class="text-slate-900">Ultra-Reliable Low-Latency Comms:</strong> Designed for safety-critical apps. Sub-10ms latency makes real-time teleop viable.</p>
                             </div>
                         </div>
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-slate-300 transition-colors">
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 shadow-sm flex items-start gap-4 hover:border-slate-400 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center text-cubic-cyan shadow-sm flex-shrink-0"><i class="fas fa-layer-group"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1 text-sm">Network Slicing</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Dedicated "slice" of the 5G network with guaranteed bandwidth reserved for AV traffic. No sharing with consumer peak traffic.</p>
+                                <p class="text-xs text-slate-700 leading-relaxed">Dedicated "slice" of the 5G network with guaranteed bandwidth reserved for AV traffic. No sharing with consumer peak traffic.</p>
                             </div>
                         </div>
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-slate-300 transition-colors">
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 shadow-sm flex items-start gap-4 hover:border-slate-400 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center text-cubic-cyan shadow-sm flex-shrink-0"><i class="fas fa-server"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1 text-sm">MEC (Edge Computing)</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Puts compute capacity at the base of the cell tower itself. Keeps processing at network edge for &lt;20ms latency.</p>
+                                <p class="text-xs text-slate-700 leading-relaxed">Puts compute capacity at the base of the cell tower itself. Keeps processing at network edge for &lt;20ms latency.</p>
                             </div>
                         </div>
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-slate-300 transition-colors">
+                        <div class="bg-slate-100 rounded-xl p-5 border border-slate-300 shadow-sm flex items-start gap-4 hover:border-slate-400 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center text-cubic-cyan shadow-sm flex-shrink-0"><i class="fas fa-microchip"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-900 mb-1 text-sm">5G SA (Standalone Core)</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Enables true slicing, URLLC, and QoS. Most markets are still transitioning from NSA to SA (a genuine deployment bottleneck).</p>
+                                <p class="text-xs text-slate-700 leading-relaxed">Enables true slicing, URLLC, and QoS. Most markets are still transitioning from NSA to SA (a genuine deployment bottleneck).</p>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Navigation Button -->
+                <div class="mt-8 flex justify-end">
+                    <button onclick="showSection('intro')" class="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold flex items-center gap-3 rounded-lg shadow-md border border-slate-700">
+                        Back to Overview <i class="fas fa-home text-cubic-cyan"></i>
+                    </button>
                 </div>
             </section>
 
